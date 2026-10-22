@@ -1,0 +1,41 @@
+import {finalPack,section} from './shared.ts';
+const spk='https://www.spk.gov.tr/hakkimizda/gorev-yetki-ve-sorumluluklar';
+const bddk='https://www.bddk.gov.tr/Sss/Liste/107';
+const competition='https://haber.rekabet.gov.tr/haber/rekabet-ihlallerine-yonelik-idari-para-cezalarini-aciklayan-kilavuz-rekabet-kurumunun-internet-sitesinde-yayimlandi';
+const privacy='https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/062384e3-d18c-4c38-b108-3a7a2a28e849.pdf';
+export const regulatorsSpec=finalPack('regulators','Türkiye’nin İdari Yapısı','Düzenleyici kurumlarda görev alanı eşleştirmesi','SPK, BDDK, Rekabet ve KVKK · işlev ayrımı',spk,{
+ a:section('SPK · görev/yetki sayfası','Sermaye piyasası gözetimini banka denetiminden ayırır.','SPK sermaye piyasası mevzuatına uyumu gözetir; halka açık ortaklıklar ve piyasa kurumlarını denetler, kamunun doğru ve zamanında aydınlatılmasına yönelik kararlar alır. İhraç bilgisi/izahname onayı ve lisanslama temel işlevleri arasındadır. Onay yatırımın getirisini garanti etmez.',spk),
+ b:section('BDDK SSS 107 · görev açıklaması','Bankacılık düzenleme ve denetimini para politikasından ayırır.','BDDK 5411 ve ilgili mevzuat çerçevesinde bankalar, finansal holdingler ve mevzuattaki diğer kuruluşların kuruluş/faaliyetlerini düzenler ve denetler. Kredi sisteminin etkinliği ve tasarruf sahiplerinin menfaatlerinin korunması amaçları arasındadır. Bankacılık denetimi merkez bankasının para politikası göreviyle özdeş değildir.',bddk),
+ c:section('Rekabet Kurumu · 4054 m.4,6 ve ceza rehberi','Rekabeti sınırlayıcı anlaşmayı hâkim durumun salt varlığından ayırır.','Rekabeti sınırlayıcı anlaşmalar ve hâkim durumun kötüye kullanılması 4054 kapsamında Rekabet Kurumunun alanındadır. Salt büyük pazar payı, hiçbir davranış incelemesi olmadan her durumda ihlal sonucunu vermez.',competition),
+ d:section('6698 m.20 · kurum görevleri','Kişisel veri korumasının kurumsal alanını tanır.','Kişisel Verileri Koruma Kurumu kendi alanında uygulama ve mevzuat gelişmelerini takip eder; araştırma ve inceleme yapar/yaptırır, ilgili kurumlarla işbirliği yapar. KVKK kurumu ile 6698 sayılı kanun aynı kavram değildir; idari kurum ceza mahkemesi yerine geçmez.',privacy),
+},{quiz:[
+ [1,'a','Halka açık şirketlerin sermaye piyasası mevzuatına uyumunun gözetimi hangi kurumun alanındadır?','SPK','Görev alanını şirketin halka açıklığı ve sermaye piyasası işlemiyle belirle.',['BDDK','Rekabet Kurumu','KVKK','MGK']],
+ [1,'b','Bankaların faaliyetlerinin 5411 çerçevesinde düzenlenmesi ve denetimi hangi kurumun temel görevidir?','BDDK','Bu, para politikası faizini belirleme görevi değildir.',['SPK','Sayıştay','MGK','YSK']],
+ [1,'d','Kişisel veri uygulamalarındaki mevzuat gelişmelerini kendi görev alanında izleyen kurum hangisidir?','Kişisel Verileri Koruma Kurumu','6698 m.20 kurumsal görevleri belirtir.',['Kamu İhale Kurumu','MGK','Sayıştay','SPK']],
+ [2,'c','Rakip teşebbüslerin fiyat belirlemek amacıyla anlaşması iddiasında hangi görev alanı önceliklidir?','Rekabet Kurumunun rekabeti sınırlayıcı anlaşma incelemesi','Salt fiyat benzerliğini otomatik kesin ihlal saymadan anlaşma iddiasını incele.',['SPK’nin izahname onayı','Sayıştayın kesin hesap denetimi','MGK’nin gündem düzenlemesi','KVKK’nin yıllık faaliyet raporu']],
+ [2,'a','Kamunun sermaye piyasasında zamanında ve doğru aydınlatılmasına yönelik kararlar hangi kurumla eşleştirilir?','SPK','Kamuyu aydınlatma sermaye piyasası gözetiminin parçasıdır.',['MGK','YSK','İl genel meclisi','Kamu Denetçiliği Kurumu']],
+ [2,'b','Bankacılık denetimi ile politika faizinin belirlenmesini aynı kurum görevi saymak hangi ayrımı gözden kaçırır?','BDDK’nin denetimi ile merkez bankasının para politikası ayrımını','Finansal alan ortaklığı görev özdeşliği değildir.',['Belediye meclisi ile encümen ayrımını','Köy muhtarı ile ihtiyar heyeti ayrımını','Milletvekili ile belediye başkanı ayrımını','İl sınırı ile köy adı ayrımını']],
+ [3,'c','Hâkim durumun kötüye kullanılması bakımından hangi çıkarım hatalıdır?','Hâkim durumda olmak tek başına her durumda ihlaldir.','Yasak salt konuma değil kötüye kullanmaya ilişkindir.',['Davranışın incelenmesi gerekir.','Piyasa gücü ile kötüye kullanım ayrılmalıdır.','4054 kapsamında değerlendirme yapılır.','Kurumun görev alanı rekabetin korunmasıdır.']],
+ [3,'a','SPK’nin ihraç bilgisi onayından hangi sonuç çıkarılamaz?','Yatırımcının her durumda kâr elde edeceği','Düzenleyici işlem yatırım performansı garantisi değildir.',['Mevzuat kapsamındaki bir onay işlevi bulunduğu','İhraç sürecinde düzenleyici denetimin rol aldığı','Yatırım riskiyle hukuki onayın ayrı kavramlar olduğu','Piyasa gözetimi görevlerinin bulunduğu']],
+ [3,'d','KVKK kısaltması bir metinde hem kurum hem kanun için kullanılmıştır. Belirsizlik nasıl giderilir?','İdari kurum ile 6698 sayılı düzenlemeyi ayrı adlandırarak','Kurum işlem yapar; kanun hukuki çerçeve koyar.',['Kanunu anonim şirket ilan ederek','Kurumu doğrudan ceza mahkemesi sayarak','Her iki kavramı belediye encümeniyle değiştirerek','Kanun maddelerini kişisel görevlilerin adına bağlayarak']],
+ ],trueFalse:[
+ [1,'a','SPK’nin görevleri arasında sermaye piyasası kurumlarının mevzuata uyumunun denetimi vardır.','true','Resmî görev açıklaması.'],
+ [2,'b','BDDK’nin bankacılık denetimi görevi, bütün para politikası kararlarını da onun aldığı anlamına gelir.','false','Merkez bankası işlevi ayrıdır.'],
+ [3,'c','Hâkim durumun varlığı ile hâkim durumun kötüye kullanılması aynı kavram değildir.','true','Konum ve yasak davranış ayrımı.'],
+ ],fillBlank:[
+ [1,'b','Bankaların 5411 kapsamındaki düzenleme ve denetimi temel olarak ___ görev alanındadır.','BDDK’nin','Kanunların özel görev dağılımları saklıdır.',['MGK’nin','YSK’nin','il genel meclisinin']],
+ [2,'a','Sermaye piyasasında kamunun doğru ve zamanında aydınlatılmasına yönelik düzenleyici kararlar ___ tarafından alınır.','SPK','Halka açık şirket bilgileriyle bağlantılı görev.',['MGK','köy ihtiyar heyeti','ilçe seçim kurulu']],
+ [3,'c','4054’te yasak davranış bakımından hâkim durumun salt varlığı değil, bu durumun ___ incelenir.','kötüye kullanılması','Piyasa gücünün bulunması tek başına yeterli değildir.',['her türlü varlığı','otomatik kamu kişiliğine dönüşmesi','belediyeye bağlanması']],
+ ],flashcard:[
+ [1,'a','Görev haritası kartı: sermaye piyasası','SPK: piyasa gözetimi, mevzuata uyum ve kamuyu aydınlatma','Banka denetimiyle özdeşleştirme.'],
+ [2,'b','Görev haritası kartı: bankacılık ve para politikası','BDDK düzenleme/denetim; merkez bankası para politikası','İki kamu otoritesi aynı geniş sektörde farklı görev taşır.'],
+ [3,'c','Rekabet kartı: büyük firma ve ihlal','Pazar gücü analiziyle kötüye kullanım davranışı ayrı incelenir.','Büyük olmak tek başına bütün davranışları hukuka aykırı yapmaz.'],
+ ],recall:[
+ [1,'d','6698 sayılı kanun ile onu uygulayan kurumsal yapının adını ayırarak hatırla.','Kişisel Verilerin Korunması Kanunu; Kişisel Verileri Koruma Kurumu','Düzenleme ile uygulayıcı aynı şey değildir.'],
+ [2,'a','İzahname onayının yatırımcıya kâr garantisi anlamına gelmemesini açıkla.','Hukuki düzenleyici onay ile piyasa performansı riski farklıdır.','Onayı getiri vaadi diye sunma.'],
+ [3,'c','Bir firma hâkim konumdadır denildiğinde hangi ikinci inceleme ihlal için önemlidir?','Davranışın hâkim durumun kötüye kullanılması olup olmadığı','Özel olay ve hukuki koşullar incelenir.'],
+ ],compass:[
+ [1,'b','Bir banka için kuruluş ve faaliyet denetimi çalışılacak. Hangi kurum bölümünü açarsın?','BDDK görev alanı','5411 bağlantısını izle.',['MGK gündem usulü','YSK seçim tutanağı','Köy bütçesi','Belediye imar komisyonu']],
+ [2,'c','Rakiplerin ortak fiyat listesi hazırladığı bir olay inceleniyor. İlk hukuki kategori hangisidir?','Rekabeti sınırlayıcı anlaşma iddiası','Nihai ihlal kararı ile inceleme konusu iddiayı ayır.',['Bireysel başvuru süresi','Meslek odası organ seçimi','Belediye kesin hesabı','Cumhurbaşkanı seçim takvimi']],
+ [3,'a','İhraç onayı verildiği için zarar olasılığı yok deniliyor. Nasıl düzeltirsin?','Onayın düzenleyici niteliğini yatırım riskinden ayırırım','Onay kâr garantisi değildir.',['Onayı sınırsız kamu tazminatı sayarım','Her piyasa zararını otomatik ceza hükmü sayarım','SPK’yi bütün şirketlerin sahibi ilan ederim','Bankacılık denetimini tümüyle kaldırırım']],
+ ]});

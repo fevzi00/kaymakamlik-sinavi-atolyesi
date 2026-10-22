@@ -1,0 +1,36 @@
+import {finalPack,section,constitution as url} from './shared.ts';
+export const oversightSpec=finalPack('oversight','Türkiye’nin İdari Yapısı','DDK, MGK, Danıştay ve Sayıştay görev ayrımı','Anayasa m.108,118,155,160 · kurum işlevleri',url,{
+ a:section('Anayasa m.108','DDK görev alanını yargısal denetimden ayırır.','Cumhurbaşkanlığına bağlı DDK, Cumhurbaşkanının isteği üzerine anayasal kapsamındaki kurumlarda idari soruşturma, inceleme, araştırma ve denetleme yapar. Yargı organları görev alanı dışındadır. Başkanı ve üyeleri Cumhurbaşkanınca atanır; işleyiş ve özlük konuları Cumhurbaşkanlığı kararnamesiyle düzenlenir.',url),
+ b:section('Anayasa m.118','MGK görüş ve tavsiyesini bağlayıcı mahkeme kararıyla karıştırmaz.','MGK Cumhurbaşkanı başkanlığında toplanır. Milli güvenlik siyasetine ilişkin tavsiye kararları ve koordinasyon görüşlerini Cumhurbaşkanına bildirir; Cumhurbaşkanı değerlendirir. Gündemi, Cumhurbaşkanı yardımcıları ve Genelkurmay Başkanının önerileri dikkate alınarak Cumhurbaşkanı düzenler.',url),
+ c:section('Anayasa m.155,160','Son inceleme, imtiyaz görüşü ve hesap denetimini ayırır.','Danıştay kanunun başka idari yargı merciine bırakmadığı kararların son inceleme merciidir; kanuni belli davalara ilk ve son derece bakar. Kamu hizmeti imtiyaz şartlaşma ve sözleşmelerinde iki ayda düşünce bildirir. Sayıştay merkezi yönetim kapsamı ve sosyal güvenlik kurumlarını TBMM adına denetler; sorumluların hesap ve işlemlerini kesin hükme bağlar. Mahalli idarelerin hesap denetimi de Sayıştayca yapılır.',url),
+},{quiz:[
+ [1,'a','DDK anayasal olarak hangi makama bağlıdır?','Cumhurbaşkanlığına','m.108 bağlılık ilişkisini belirler.',['TBMM Başkanlığına','Danıştay Başkanlığına','Sayıştay Başkanlığına','Anayasa Mahkemesine']],
+ [1,'b','MGK’nin milli güvenlik siyasetine ilişkin kararlarının anayasal niteliği hangisidir?','Tavsiye kararı','Görüşler Cumhurbaşkanına bildirilir ve değerlendirilir.',['Kesin ceza hükmü','Belediye bütçe kararı','İdari yargı ilamı','Kanun teklifi yerine geçen norm']],
+ [1,'c','Merkezi yönetim kapsamındaki kamu idarelerinin gelir, gider ve mallarını TBMM adına denetleyen kurum hangisidir?','Sayıştay','m.160 mali denetim işlevini düzenler.',['MGK','DDK','Danıştay','Yüksek Seçim Kurulu']],
+ [2,'a','DDK’nin anayasal görev alanı dışında kalan grup hangisidir?','Yargı organları','m.108’in kapsam istisnası yargı organlarıdır.',['Kamu kurumları','Kamu kurumu niteliğindeki meslek kuruluşları','Kamuya yararlı dernekler','Anayasal kapsamdaki vakıflar']],
+ [2,'a','DDK’nin idari soruşturma yapabilmesi hangi sonuçla karıştırılmamalıdır?','Mahkeme yerine ceza hükmü kurabilmesiyle','İdari inceleme ile yargısal hüküm farklı işlevlerdir.',['İnceleme yapabilmesiyle','Araştırma yapabilmesiyle','Denetleme yapabilmesiyle','Cumhurbaşkanı isteğiyle çalışmasıyla']],
+ [2,'c','Kamu hizmeti imtiyaz sözleşmesi hakkında anayasal düşünce bildirme işlevi ve süresi hangi seçenekte doğrudur?','Danıştay — iki ay','m.155 görüş süresini iki ay belirler.',['Sayıştay — iki gün','MGK — bir yıl','DDK — altı ay','YSK — bir ay']],
+ [3,'c','Danıştayın konumuna ilişkin hangi genelleme yanlıştır?','Bütün idari davalara istisnasız ilk derece olarak bakar.','İlk ve son derece görevi yalnız kanunla gösterilen belli davalardadır.',['İdari yargıda son inceleme işlevi vardır.','Kanun bazı kararları başka idari yargı merciine bırakabilir.','Kanunla gösterilen belli davalarda ilk ve son derecedir.','İmtiyaz şartlaşmalarına ilişkin görüş görevi vardır.']],
+ [3,'b','MGK gündeminin belirlenmesinde öneri ile karar yetkisi hangi seçenekte ayrılmıştır?','Öneriler dikkate alınır; gündemi Cumhurbaşkanı düzenler.','Öneride bulunan makam ile gündemi düzenleyen makam aynı olmak zorunda değildir.',['Gündemi yalnız Genelkurmay Başkanı düzenler.','Gündemi yalnız Sayıştay kesin hükme bağlar.','Gündemi belediye meclisleri onaylar.','Gündemi yalnız Danıştay Başkanlığı belirler.']],
+ [3,'c','Mahalli idare hesabının denetimi ile idari yargı kararının son incelemesi hangi sırayla eşleştirilir?','Sayıştay — Danıştay','Mali hesap denetimiyle idari uyuşmazlık yargısını ayır.',['Danıştay — Sayıştay','DDK — MGK','MGK — Sayıştay','YSK — DDK']],
+ ],trueFalse:[
+ [1,'b','MGK’nin milli güvenlik görüşleri Cumhurbaşkanına bildirilir.','true','m.118 görüşün muhatabını gösterir.'],
+ [2,'a','DDK Başkanı ve üyelerini Danıştay Genel Kurulu seçer.','false','Cumhurbaşkanınca atanırlar.'],
+ [3,'c','Sayıştayın TBMM adına mali denetim yapması, onu idari mahkemelerin genel temyiz mercii haline getirir.','false','Danıştayın son inceleme görevi ile hesap denetimi ayrıdır.'],
+ ],fillBlank:[
+ [1,'c','Mahalli idare hesaplarının denetimi ve kesin hükme bağlanması ___ tarafından yapılır.','Sayıştay','m.160 mahalli idareleri ayrıca düzenler.',['MGK','YSK','DDK']],
+ [2,'a','DDK’nin görev alanı dışında kalan anayasal istisna ___ organlarıdır.','yargı','Eski askeri kuruluş istisnasıyla güncel hükmü karıştırma.',['belediye','meslek kuruluşu','sosyal güvenlik']],
+ [3,'c','Danıştay, kamu hizmeti imtiyaz şartlaşma ve sözleşmeleri hakkında ___ içinde düşüncesini bildirir.','iki ay','Görüş bildirme ile uyuşmazlık çözme ayrı görevlerdir.',['iki gün','altı ay','bir yıl']],
+ ],flashcard:[
+ [1,'b','Kurum kartı: MGK’nin çıktısı','Milli güvenlik konusunda tavsiye ve koordinasyon görüşü','Mahkeme hükmü değildir.'],
+ [2,'a','Kurum kartı: DDK ne yapar, ne yapmaz?','Anayasal kapsamda idari inceleme ve denetim yapar; yargı organları kapsam dışıdır.','İdari soruşturmayı ceza yargılamasına dönüştürme.'],
+ [3,'c','İşlev kartı: Sayıştay ile Danıştay','Sayıştay hesap ve mali denetim; Danıştay idari yargıda kanuni son inceleme ve seçilmiş ilk derece görevleri','Her iki kurumun adındaki tay benzerliği görev benzerliği değildir.'],
+ ],recall:[
+ [1,'a','DDK’nin çalışmasını başlatan anayasal isteğin sahibini hatırla.','Cumhurbaşkanı','m.108 istem mekanizması.'],
+ [2,'b','MGK tavsiye kararını kim değerlendirir?','Cumhurbaşkanı','Tavsiye niteliğini koru.'],
+ [3,'c','Danıştayın bütün idari davalara ilk derece baktığı savını tek cümleyle düzelt.','Yalnız kanunla gösterilen belli davalarda ilk ve son derece mahkemesidir.','Genel son inceleme konumu ayrı bir görevdir.'],
+ ],compass:[
+ [1,'c','Belediyenin kesin hesabını denetleyen kurum soruluyor. Hangi işlevi esas almalısın?','Sayıştayın mahalli idare hesap denetimini','Merkezi idaredeki temsil görevini değil mali hesabı izle.',['MGK’nin güvenlik tavsiyesini','YSK’nin seçim yönetimini','DDK’nin yargı kararlarını değiştirmesini','Danıştayın bütün bütçeleri kabul etmesini']],
+ [2,'a','Bir taslakta DDK’nin yargı organlarını denetlediği yazıyor. En uygun düzeltme hangisidir?','Yargı organlarının anayasal kapsam dışında olduğunu belirtmek','m.108 açık istisna.',['Bütün mahkemeleri bakanlık birimi saymak','İstisnayı yalnız siyasi partilere taşımak','DDK’yi temyiz mahkemesi ilan etmek','İdari soruşturmayı ceza hükmü saymak']],
+ [3,'b','MGK’nin tavsiyesi doğrudan kanun yerine uygulanır deniliyor. Hangi yaklaşım doğru?','Tavsiye, değerlendirme ve norm koyma işlevlerini ayrı ele almak','m.118 bir yasama yetkisi vermez.',['Her tavsiyeyi anayasa değişikliği saymak','Gündem önerisini mahkeme hükmü saymak','MGK’yi belediye bütçe organı saymak','Cumhurbaşkanı değerlendirmesini seçim tutanağı saymak']],
+ ]});

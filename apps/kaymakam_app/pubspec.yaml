@@ -1,0 +1,47 @@
+name: kaymakam_app
+description: "Kaymakamlık sınavı için çevrimdışı öğrenme ve bölüm denemeleri."
+publish_to: 'none'
+version: 0.1.9+10
+
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  url_launcher: ^6.3.3
+  crypto: ^3.0.7
+  in_app_purchase: ^3.3.1
+  in_app_purchase_android: ^0.5.4
+  http: ^1.6.0
+  file_selector: ^1.1.0
+  shared_preferences: ^2.5.4
+  pilot_content:
+    path: ../../packages/pilot_content
+  flutter:
+    sdk: flutter
+  core:
+    path: ../../packages/core
+  data_layer:
+    path: ../../packages/data_layer
+  question_engine:
+    path: ../../packages/question_engine
+  learning_engine:
+    path: ../../packages/learning_engine
+  exam_engine:
+    path: ../../packages/exam_engine
+  learning_progress:
+    path: ../../packages/learning_progress
+  google_fonts: 8.0.0
+  drift: ^2.35.2
+dev_dependencies:
+  url_launcher_platform_interface: ^2.3.2
+  archive: ^4.3.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/approved-kaymakam.json
+    - assets/legal/privacy-tr.txt

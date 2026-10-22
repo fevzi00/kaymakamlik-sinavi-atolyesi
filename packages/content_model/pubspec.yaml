@@ -1,0 +1,14 @@
+name: content_model
+description: Sınavdan bağımsız öğrenme içeriği modeli (LearningItem payload'ları).
+publish_to: none
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  core: any
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: any

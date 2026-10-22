@@ -1,0 +1,222 @@
+{
+  "format": "mobile-content-package-v1",
+  "exam": "kaymakam",
+  "package_id": "kaymakam-fixture",
+  "version": 2,
+  "created_at": "2026-10-12T12:00:00.000Z",
+  "mode": "snapshot",
+  "items": [
+    {
+      "id": "pub:kaymakam-fixture:production-costs-20261012-01-workspace:production-costs-20261012-01-compass-1",
+      "object_type": "task",
+      "kind": "single_choice",
+      "payload": {
+        "subject": "Ekonomi",
+        "course_id": "course-economics",
+        "topic": "Üretim, maliyet ve firma kararları",
+        "topic_id": "topic-costs",
+        "subtopic": "Kısa–uzun dönem ve tam rekabet · Paket 04",
+        "subtopic_id": "production-costs-20261012-01-workspace",
+        "access": "free",
+        "production_mode": "compass",
+        "difficulty": 2,
+        "explanation": "İlkinde makine sabit, ikincisinde bütün girdiler ayarlanabilir. Aynı ay içinde değerlendirilmesi iki planı da kısa dönem yapmaz.",
+        "learning_objective": "Dönem ayrımını sabit takvim süresi yerine girdi ayarlanabilirliğiyle kurar.",
+        "source_reference": "Üretim / kısa–uzun dönem",
+        "source": {
+          "title": "OpenStax — Principles of Economics 3e / kavram kontrolü; özgün öğretim modelleri",
+          "location": "https://openstax.org/books/principles-economics-3e/pages/7-2-production-in-the-short-run · Üretim / kısa–uzun dönem",
+          "checked_at": "2026-10-12"
+        },
+        "stem": "Yalnız makine ve emek girdilerini kullanan bir işletme, aynı ay içinde mevcut makine parkını sabit tutarak emek sayısını artırmayı ve başka bir planda iki girdinin miktarını birlikte ayarlamayı değerlendirmektedir. İlk plan–ikinci plan dönem eşleştirmesi hangisidir?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Kısa dönem – uzun dönem"
+          },
+          {
+            "key": "B",
+            "text": "Kısa dönem – kısa dönem"
+          },
+          {
+            "key": "C",
+            "text": "Uzun dönem – kısa dönem"
+          },
+          {
+            "key": "D",
+            "text": "Uzun dönem – uzun dönem"
+          },
+          {
+            "key": "E",
+            "text": "Takvim yılı – kısa dönem"
+          }
+        ],
+        "correct": "A"
+      }
+    },
+    {
+      "id": "pub:kaymakam-fixture:production-costs-20261012-01-workspace:production-costs-20261012-01-fillBlank-1",
+      "object_type": "task",
+      "kind": "fill_blank",
+      "payload": {
+        "subject": "Ekonomi",
+        "course_id": "course-economics",
+        "topic": "Üretim, maliyet ve firma kararları",
+        "topic_id": "topic-costs",
+        "subtopic": "Kısa–uzun dönem ve tam rekabet · Paket 04",
+        "subtopic_id": "production-costs-20261012-01-workspace",
+        "access": "free",
+        "production_mode": "fillBlank",
+        "difficulty": 1,
+        "explanation": "Girdi ayarlanabilirliği esas alınır.",
+        "learning_objective": "Dönem ayrımını sabit takvim süresi yerine girdi ayarlanabilirliğiyle kurar.",
+        "source_reference": "Üretim / kısa–uzun dönem",
+        "source": {
+          "title": "OpenStax — Principles of Economics 3e / kavram kontrolü; özgün öğretim modelleri",
+          "location": "https://openstax.org/books/principles-economics-3e/pages/7-2-production-in-the-short-run · Üretim / kısa–uzun dönem",
+          "checked_at": "2026-10-12"
+        },
+        "template": "En az bir üretim girdisinin sabit olduğu analiz ___ analizidir.",
+        "blanks": [
+          {
+            "answers": [
+              "kısa dönem"
+            ]
+          }
+        ],
+        "distractors": [
+          "uzun dönem",
+          "yalnız takvim yılı",
+          "yalnız aylık"
+        ]
+      }
+    },
+    {
+      "id": "pub:kaymakam-fixture:production-costs-20261012-01-workspace:production-costs-20261012-01-flashcard-1",
+      "object_type": "task",
+      "kind": "flashcard",
+      "payload": {
+        "subject": "Ekonomi",
+        "course_id": "course-economics",
+        "topic": "Üretim, maliyet ve firma kararları",
+        "topic_id": "topic-costs",
+        "subtopic": "Kısa–uzun dönem ve tam rekabet · Paket 04",
+        "subtopic_id": "production-costs-20261012-01-workspace",
+        "access": "free",
+        "production_mode": "flashcard",
+        "difficulty": 1,
+        "explanation": "Kısa dönemde en az bir girdi sabit; uzun dönemde bütün girdiler ayarlanabilir.",
+        "learning_objective": "Dönem ayrımını sabit takvim süresi yerine girdi ayarlanabilirliğiyle kurar.",
+        "source_reference": "Üretim / kısa–uzun dönem",
+        "source": {
+          "title": "OpenStax — Principles of Economics 3e / kavram kontrolü; özgün öğretim modelleri",
+          "location": "https://openstax.org/books/principles-economics-3e/pages/7-2-production-in-the-short-run · Üretim / kısa–uzun dönem",
+          "checked_at": "2026-10-12"
+        },
+        "front": "Kısa ve uzun dönemin ayırıcı ölçütü",
+        "back": "Girdilerin ayarlanabilirliği."
+      }
+    },
+    {
+      "id": "pub:kaymakam-fixture:production-costs-20261012-01-workspace:production-costs-20261012-01-quiz-1",
+      "object_type": "task",
+      "kind": "single_choice",
+      "payload": {
+        "subject": "Ekonomi",
+        "course_id": "course-economics",
+        "topic": "Üretim, maliyet ve firma kararları",
+        "topic_id": "topic-costs",
+        "subtopic": "Kısa–uzun dönem ve tam rekabet · Paket 04",
+        "subtopic_id": "production-costs-20261012-01-workspace",
+        "access": "free",
+        "production_mode": "quiz",
+        "difficulty": 2,
+        "explanation": "I ve III doğrudur. II yanlıştır: ölçüt takvim uzunluğu değil girdi ayarlama olanağıdır.",
+        "learning_objective": "Dönem ayrımını sabit takvim süresi yerine girdi ayarlanabilirliğiyle kurar.",
+        "source_reference": "Üretim / kısa–uzun dönem",
+        "source": {
+          "title": "OpenStax — Principles of Economics 3e / kavram kontrolü; özgün öğretim modelleri",
+          "location": "https://openstax.org/books/principles-economics-3e/pages/7-2-production-in-the-short-run · Üretim / kısa–uzun dönem",
+          "checked_at": "2026-10-12"
+        },
+        "stem": "Üretim dönemleriyle ilgili;\nI. Kısa dönemde en az bir girdi sabittir.\nII. Uzun dönem her işletme için aynı sayıda aydan oluşur.\nIII. Uzun dönemde bütün girdiler ayarlanabilir.\nyargılarından hangileri doğrudur?",
+        "options": [
+          {
+            "key": "A",
+            "text": "I ve III"
+          },
+          {
+            "key": "B",
+            "text": "Yalnız I"
+          },
+          {
+            "key": "C",
+            "text": "Yalnız II"
+          },
+          {
+            "key": "D",
+            "text": "I ve II"
+          },
+          {
+            "key": "E",
+            "text": "II ve III"
+          }
+        ],
+        "correct": "A"
+      }
+    },
+    {
+      "id": "pub:kaymakam-fixture:production-costs-20261012-01-workspace:production-costs-20261012-01-recall-1",
+      "object_type": "task",
+      "kind": "flashcard",
+      "payload": {
+        "subject": "Ekonomi",
+        "course_id": "course-economics",
+        "topic": "Üretim, maliyet ve firma kararları",
+        "topic_id": "topic-costs",
+        "subtopic": "Kısa–uzun dönem ve tam rekabet · Paket 04",
+        "subtopic_id": "production-costs-20261012-01-workspace",
+        "access": "free",
+        "production_mode": "recall",
+        "difficulty": 2,
+        "explanation": "Planın kaç ay sürmesi bu sınıflandırmanın belirleyici ölçütü değildir.",
+        "learning_objective": "Dönem ayrımını sabit takvim süresi yerine girdi ayarlanabilirliğiyle kurar.",
+        "source_reference": "Üretim / kısa–uzun dönem",
+        "source": {
+          "title": "OpenStax — Principles of Economics 3e / kavram kontrolü; özgün öğretim modelleri",
+          "location": "https://openstax.org/books/principles-economics-3e/pages/7-2-production-in-the-short-run · Üretim / kısa–uzun dönem",
+          "checked_at": "2026-10-12"
+        },
+        "front": "Bir işletmenin makinelerini değiştiremediği, fakat emek miktarını ayarlayabildiği üretim planı hangi dönem kapsamında değerlendirilir?",
+        "back": "Kısa dönem; makine girdisi sabit kalmaktadır."
+      }
+    },
+    {
+      "id": "pub:kaymakam-fixture:production-costs-20261012-01-workspace:production-costs-20261012-01-trueFalse-1",
+      "object_type": "task",
+      "kind": "true_false",
+      "payload": {
+        "subject": "Ekonomi",
+        "course_id": "course-economics",
+        "topic": "Üretim, maliyet ve firma kararları",
+        "topic_id": "topic-costs",
+        "subtopic": "Kısa–uzun dönem ve tam rekabet · Paket 04",
+        "subtopic_id": "production-costs-20261012-01-workspace",
+        "access": "free",
+        "production_mode": "trueFalse",
+        "difficulty": 2,
+        "explanation": "Dönem ayrımı takvime değil girdi ayarlanabilirliğine dayanır.",
+        "learning_objective": "Dönem ayrımını sabit takvim süresi yerine girdi ayarlanabilirliğiyle kurar.",
+        "source_reference": "Üretim / kısa–uzun dönem",
+        "source": {
+          "title": "OpenStax — Principles of Economics 3e / kavram kontrolü; özgün öğretim modelleri",
+          "location": "https://openstax.org/books/principles-economics-3e/pages/7-2-production-in-the-short-run · Üretim / kısa–uzun dönem",
+          "checked_at": "2026-10-12"
+        },
+        "statement": "Bir üretim planında bütün girdilerin miktarı ayarlanabiliyorsa bu plan uzun dönem analizine uygundur.",
+        "is_true": true
+      }
+    }
+  ],
+  "checksum": "ac45025848c35278a5ed577df4a0bbd64837dee5c5d25af9831dde082e5fbdf6"
+}

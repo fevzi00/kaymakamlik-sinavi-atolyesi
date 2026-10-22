@@ -1,0 +1,734 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exam-platform.local/schemas/mobile-content-package.schema.json",
+  "title": "Kaymakam local mobile content package v1",
+  "description": "Runtime additionally validates 8 MiB size, canonical SHA-256, namespace ownership, unique IDs and normalized stems/options, valid correct key, one ___ blank, calendar dates and monotonic installed versions. This is integrity checking, not authentication.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "mobile-content-package-v1"
+    },
+    "exam": {
+      "const": "kaymakam"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^kaymakam-[a-z0-9-]{1,80}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.*Z$"
+    },
+    "mode": {
+      "const": "snapshot"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "pattern": "^pub:kaymakam-[a-z0-9-]{1,80}:"
+              },
+              "object_type": {
+                "const": "task"
+              },
+              "kind": {
+                "const": "single_choice"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "course_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "topic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "subtopic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "subtopic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "access": {
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "production_mode": {
+                    "enum": [
+                      "quiz",
+                      "compass"
+                    ]
+                  },
+                  "difficulty": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "learning_objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source_reference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "location": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "checked_at": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "location",
+                      "checked_at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "stem": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "options": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "enum": [
+                            "A",
+                            "B",
+                            "C",
+                            "D",
+                            "E"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 20000,
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "correct": {
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject",
+                  "course_id",
+                  "topic",
+                  "topic_id",
+                  "subtopic",
+                  "subtopic_id",
+                  "access",
+                  "production_mode",
+                  "difficulty",
+                  "explanation",
+                  "learning_objective",
+                  "source_reference",
+                  "source",
+                  "stem",
+                  "options",
+                  "correct"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "object_type",
+              "kind",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "pattern": "^pub:kaymakam-[a-z0-9-]{1,80}:"
+              },
+              "object_type": {
+                "const": "task"
+              },
+              "kind": {
+                "const": "true_false"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "course_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "topic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "subtopic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "subtopic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "access": {
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "production_mode": {
+                    "enum": [
+                      "trueFalse"
+                    ]
+                  },
+                  "difficulty": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "learning_objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source_reference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "location": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "checked_at": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "location",
+                      "checked_at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "statement": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "is_true": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "course_id",
+                  "topic",
+                  "topic_id",
+                  "subtopic",
+                  "subtopic_id",
+                  "access",
+                  "production_mode",
+                  "difficulty",
+                  "explanation",
+                  "learning_objective",
+                  "source_reference",
+                  "source",
+                  "statement",
+                  "is_true"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "object_type",
+              "kind",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "pattern": "^pub:kaymakam-[a-z0-9-]{1,80}:"
+              },
+              "object_type": {
+                "const": "task"
+              },
+              "kind": {
+                "const": "fill_blank"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "course_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "topic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "subtopic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "subtopic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "access": {
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "production_mode": {
+                    "enum": [
+                      "fillBlank"
+                    ]
+                  },
+                  "difficulty": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "learning_objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source_reference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "location": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "checked_at": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "location",
+                      "checked_at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "template": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "blanks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "answers": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 20000,
+                            "pattern": "\\S"
+                          }
+                        }
+                      },
+                      "required": [
+                        "answers"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "distractors": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20000,
+                      "pattern": "\\S"
+                    }
+                  }
+                },
+                "required": [
+                  "subject",
+                  "course_id",
+                  "topic",
+                  "topic_id",
+                  "subtopic",
+                  "subtopic_id",
+                  "access",
+                  "production_mode",
+                  "difficulty",
+                  "explanation",
+                  "learning_objective",
+                  "source_reference",
+                  "source",
+                  "template",
+                  "blanks",
+                  "distractors"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "object_type",
+              "kind",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "pattern": "^pub:kaymakam-[a-z0-9-]{1,80}:"
+              },
+              "object_type": {
+                "const": "task"
+              },
+              "kind": {
+                "const": "flashcard"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "course_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "topic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "subtopic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "subtopic_id": {
+                    "$ref": "#/$defs/pathId"
+                  },
+                  "access": {
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "production_mode": {
+                    "enum": [
+                      "flashcard",
+                      "recall"
+                    ]
+                  },
+                  "difficulty": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "learning_objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source_reference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "location": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "pattern": "\\S"
+                      },
+                      "checked_at": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "location",
+                      "checked_at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "front": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  },
+                  "back": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "course_id",
+                  "topic",
+                  "topic_id",
+                  "subtopic",
+                  "subtopic_id",
+                  "access",
+                  "production_mode",
+                  "difficulty",
+                  "explanation",
+                  "learning_objective",
+                  "source_reference",
+                  "source",
+                  "front",
+                  "back"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "object_type",
+              "kind",
+              "payload"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "format",
+    "exam",
+    "package_id",
+    "version",
+    "created_at",
+    "mode",
+    "items",
+    "checksum"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pathId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^[a-zA-Z0-9-]+$"
+    }
+  }
+}

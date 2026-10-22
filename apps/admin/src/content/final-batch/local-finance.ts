@@ -1,0 +1,38 @@
+import {finalPack,section} from './shared.ts';
+const url='https://www.eskisehir.bel.tr/dosyalar/meclis_gundem/2025/komisyon-5.pdf';
+const guide='https://webdosya.csb.gov.tr/db/yerelyonetimler/icerikler/1-belediye-baskanlari-rehberi-20251201124341.pdf';
+export const localFinanceSpec=finalPack('local-finance','Türkiye’de Mahalli İdareler','Belediyelerde borç stoku ve yıllık iç borçlanma eşiği','5393 m.68 · özgün mali hesaplar',url,{
+ a:section('5393 m.68/d–e · komisyon raporu s.1','Toplam borç stoku sınırıyla yıllık iç borçlanma eşiğini ayırır.','Genel kuralda faiz dahil iç/dış borç stoku, yeniden değerlemeyle artırılmış son kesinleşmiş bütçe geliri miktarını aşamaz; büyükşehirde bu miktar 1,5 kattır. Yılı içinde toplam iç borçlanmanın aynı artırılmış miktarın %10’unu geçmemesi halinde belediye meclisi kararı aranır. İstisna projeler ve özel rejimler bu örneklere dahil değildir.',url),
+ b:section('Yerel Yönetimler Genel Müdürlüğü rehberi · borçlanma bölümü','Eşik üstündeki iç borçlanmada ek onay gereğini tanır.','5393’te belirtilen tutarların üzerindeki iç borçlanmalarda Çevre, Şehircilik ve İklim Değişikliği Bakanlığı onayı aranır. Sayısal sınır içinde kalmak tek başına bütün hukuki şartların yerine geldiği veya kredi verilmesinin zorunlu olduğu anlamına gelmez.',guide),
+ c:section('Özgün varsayım · artırılmış gelir 360 milyon','Aynı matrahtan iki ayrı sınır hesaplar.','Varsayımsal dosyada, uygulanabilir bütün yeniden değerleme işlemleri tamamlandıktan sonra esas alınan gelir 360 milyon TL’dir. Büyükşehir borç stoku genel sınırı 540; %10 yıllık iç borçlanma eşiği 36 milyon TL’dir. Faiz dahil mevcut stok 430 ise stok bakımından boşluk 110’dur. Bir defalık 30 veya 40 milyonluk iç borçlanma, yılın başka iç borçlanması olmadığı varsayımıyla karşılaştırılır; kalan hukuki/finansal koşullar ayrıca incelenir.',url),
+},{quiz:[
+ [1,'a','5393 m.68/d’de genel borç stoku hesabına aşağıdakilerden hangisi dahildir?','Faiz dahil iç ve dış borç stoku','Yalnız anapara veya yalnız iç borç değildir.',['Yalnız yeni kredinin anaparası','Yalnız dış borcun anaparası','Yalnız yılın vergi tahsilatı','Yalnız tahmini gelecek yıl geliri']],
+ [1,'a','Borç stoku genel sınırı hesabında esas alınan gelir hangisidir?','Yeniden değerlemeyle artırılmış son kesinleşmiş bütçe geliri','Tahmini gelir ile kesinleşmiş gelir ayrılmalıdır.',['Başkanın kişisel geliri','Gelecek on yılın tahmini toplam geliri','Yalnız belediye personeli maaş toplamı','Yalnız henüz tahsil edilmemiş bütün alacaklar']],
+ [1,'a','Büyükşehirde m.68/d kapsamındaki genel stok sınırı için artırılmış gelir miktarına hangi katsayı uygulanır?','1,5','Genel belediye sınırından farklı katsayıdır.',['0,1','0,5','2','3']],
+ [2,'c','Esas alınacak artırılmış gelir 360 milyon TL ise büyükşehir genel stok sınırı kaç milyon TL’dir?','540','360×1,5. İstisna proje yoktur.',['36','360','430','720']],
+ [2,'c','Artırılmış gelir 360 milyon TL olan aynı dosyada yıllık toplam iç borçlanmanın %10 eşiği kaç milyon TL’dir?','36','Büyükşehir stok katsayısı bu eşiğe uygulanmaz.',['54','110','360','540']],
+ [2,'c','Büyükşehir genel stok sınırı 540, faiz dahil mevcut stok 430 milyon TL ise yalnız stok yönünden kalan boşluk kaçtır?','110 milyon TL','540−430; başka hukuki koşullar ayrıca gerekir.',['36 milyon TL','54 milyon TL','430 milyon TL','970 milyon TL']],
+ [3,'c','Yılın başka iç borçlanması yokken 30 milyon TL borçlanma önerilmiş; eşik 36, stok boşluğu 110 milyondur. Hangi değerlendirme doğrudur?','Her iki sayısal sınırın içindedir; diğer şartlar ayrıca incelenir.','Sayısal uygunluk tek başına kesin hukuki onay değildir.',['Yıllık eşik mutlaka aşılmıştır.','Stok sınırı mutlaka aşılmıştır.','Meclis kararına artık hiç gerek yoktur.','Banka krediyi vermek zorundadır.']],
+ [3,'b','Stok sınırının altında kalan fakat kanundaki yıllık iç borçlanma eşiğini aşan dosyada hangi yaklaşım doğrudur?','Stok uygunluğunun yanında ek onay usulünü de incelemek','Stok sınırı ve onay eşiği bağımsız kontrollerdir.',['Stok uygunluğuyla bütün onayları atlamak','Eşik aşılınca bütün borçları otomatik silmek','Bütçe gelirini belediye nüfusuna eşitlemek','Dış borcu her durumda stoktan çıkarmak']],
+ [3,'c','Aynı varsayımsal dosyada 40 milyon TL iç borçlanma için hangi sonuç çıkar?','36 milyonluk eşik aşılır; 110 milyonluk stok boşluğu aşılmaz.','Yıllık eşik ile toplam stok birbirinin yerine kullanılamaz.',['İki sınır da aşılır.','İki sınır da aşılmaz.','Yalnız stok boşluğu aşılır.','Büyükşehirde yıllık eşik 540 olduğu için onay gerekmez.']],
+ ],trueFalse:[
+ [1,'a','Belediye borç stoku genel sınırında faiz tutarı da hesaba katılır.','true','m.68/d faiz dahil stoku düzenler.'],
+ [2,'c','Artırılmış gelir 360 milyon TL ise büyükşehrin yıllık %10 iç borçlanma eşiği 54 milyon TL’dir.','false','Eşik 36’dır; 1,5 katsayı stok genel sınırına ilişkindir.'],
+ [3,'b','Sayısal stok boşluğu bulunması, kredi kuruluşunu mutlaka kredi vermekle yükümlü kılar.','false','Hukuki usul ve finansman değerlendirmesi ayrıca gerekir.'],
+ ],fillBlank:[
+ [1,'a','Yıllık iç borçlanmada meclis kararına ilişkin genel eşik, artırılmış gelirin yüzde ___ tutarıdır.','10','Eşiği toplam stok sınırı sanma.',['5','15','50']],
+ [2,'c','Artırılmış gelir 360 milyon TL olduğunda büyükşehrin genel stok sınırı ___ milyon TL olur.','540','360×1,5.',['36','360','720']],
+ [3,'c','Faiz dahil stok 430 ve genel sınır 540 milyon TL ise stok yönünden boşluk ___ milyon TL’dir.','110','Bu tutar otomatik kredi hakkı değildir.',['36','54','970']],
+ ],flashcard:[
+ [1,'a','Mali sınır kartı: iki ayrı kontrol','Borç stoku sınırı ile yıl içi toplam iç borçlanma eşiği ayrı hesaplanır.','Aynı dosyada ikisini de kontrol et.'],
+ [2,'c','Büyükşehir hesabı kartı: artırılmış gelir 360','Stok genel sınırı 540; yıllık %10 iç borçlanma eşiği 36 milyon TL','Katsayı ve yüzdeyi aynı eşiğe uygulama.'],
+ [3,'b','Onay kartı: sayı uygun, işlem uygun mu?','Sayısal sınır uygunluğu, gerekli karar/onay ve diğer kanuni şartların yerini almaz.','Özel rejimler ve istisnalar ayrıca incelenir.'],
+ ],recall:[
+ [1,'a','Borç stoku genel sınırında yalnız anapara yerine hangi kapsamı hatırlamalısın?','Faiz dahil iç ve dış borç stoku','m.68/d.'],
+ [2,'c','360 milyonluk artırılmış gelirde stok ve yıllık eşik sonuçlarını sırayla hatırla.','Büyükşehirde 540 milyon stok sınırı; 36 milyon yıllık eşik','1,5 ile %10 farklı kontrollerdir.'],
+ [3,'c','40 milyonluk öneri stok boşluğuna sığıyor diye yıllık eşik kontrolünü atlamak neden yanlıştır?','40, yıllık 36 milyon eşiğini aşarken stok boşluğu 110 milyonun altında kalır.','Bir sınırın sağlanması diğerini otomatik sağlamaz.'],
+ ],compass:[
+ [1,'a','Bir belediye dosyasında sadece borcun anaparası toplanmış. Hangi düzeltme gerekli?','Stok hesabına faiz ile iç/dış borç kapsamını dahil etmek','Genel kanuni stok hesabı.',['Mevcut bütün borçları yok saymak','Gelecek nüfusu gelir kabul etmek','Yalnız başkanın maaşını esas almak','Belediye sınırını para tutarına çevirmek']],
+ [2,'c','Artırılmış gelir 360 milyon olan büyükşehirde %10 eşiğini 54 milyon hesaplamışsın. Ne yapmalısın?','Yıllık eşiği 36 olarak düzeltip stok katsayısından ayırmak','1,5 katsayı genel stok içindir.',['Her iki eşiği 540 kabul etmek','Faizi stoktan çıkarmak','Meclis kararını gereksiz saymak','Gelir matrahını 430’a eşitlemek']],
+ [3,'b','Stok sınırı uygun diye ek onay usulü atlanıyor. En doğru işlem hangisidir?','Yıllık iç borçlanma toplamını ve uygulanabilir onay koşullarını ayrıca denetlemek','Sınırları ve usulleri ayrı incele.',['Krediyi hiçbir karar olmadan kesinleştirmek','Bütün borçlanmaları dış borç ilan etmek','Tüm şirket borçlarını otomatik silmek','Bankayı ödeme yapmak zorunda saymak']],
+ ]});

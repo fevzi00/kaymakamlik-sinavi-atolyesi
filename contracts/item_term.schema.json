@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exam-platform.local/schemas/item_term.schema.json",
+  "title": "Term Payload Schema",
+  "type": "object",
+  "properties": {
+    "concept": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": ["concept", "definition"],
+  "additionalProperties": false
+}

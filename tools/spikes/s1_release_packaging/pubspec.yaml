@@ -1,0 +1,15 @@
+name: s1_release_packaging
+description: Spike S1 - Release package generation and compression.
+publish_to: 'none'
+version: 1.0.0
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  core:
+  content_model:
+
+dev_dependencies:
+  lints: ^6.0.0

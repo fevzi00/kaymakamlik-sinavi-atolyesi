@@ -1,0 +1,20 @@
+name: learning_progress
+description: Mastery, spaced repetition ve learning path (iskelet). Aşama 3'te doldurulur.
+publish_to: none
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  core:
+    path: ../core
+  drift: ^2.35.2
+  learning_engine:
+    path: ../learning_engine
+  data_layer:
+    path: ../data_layer
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: any

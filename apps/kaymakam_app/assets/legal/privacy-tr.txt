@@ -1,0 +1,31 @@
+KAYMAKAMLIK SINAVI ATÖLYESİ — GİZLİLİK POLİTİKASI
+Güncelleme: 18 Ekim 2026
+
+1. Yayıncı ve iletişim
+Kaymakamlık Sınavı Atölyesi, Serena Ed-Tech tarafından sunulan bağımsız bir sınava hazırlık uygulamasıdır. ÖSYM veya herhangi bir kamu kurumunun resmî uygulaması değildir. Gizlilik, veri silme ve destek talepleri: fevziucak.dev@gmail.com.
+
+2. Uygulama hesabı ve cihazdaki çalışmalar
+Uygulama hesabı oluşturmanız veya giriş yapmanız istenmez. Çalışma geçmişiniz, verdiğiniz cevaplar, kayıtlı sorularınız, ilerlemeniz, Mozaik puanlarınız ve tema tercihleriniz cihazınızda saklanır. Bu çalışma kayıtları yayıncının sunucusuna otomatik gönderilmez. Cihazdaki kayıtlar başka bir cihazla otomatik eşitlenmez. Uygulamada reklam veya üçüncü taraf kullanım analitiği SDK'sı bulunmaz. Kişilerinize, fotoğraf arşivinize veya hassas konumunuza erişim istenmez.
+
+3. Google Play üzerinden satın alma
+Ücretsiz kapsamı kullanmak için ödeme gerekmez. İsteğe bağlı Tam Erişim, Google Play üzerinden tek seferlik satın alımdır; abonelik değildir. Ödeme ve Google hesabınız Google tarafından yönetilir. Uygulama kart numaranızı, kart güvenlik kodunuzu, Google şifrenizi veya Google hesabınızın e-posta adresini almaz.
+
+Satın alma veya geri yükleme sırasında ürün kimliği ve Google Play satın alma belirteci, güvenli bağlantıyla Supabase üzerinde çalışan doğrulama hizmetimize iletilir. Hizmet, satın alma durumunu Google Play Developer API üzerinden kontrol eder. Sunucuda belirtecin SHA-256 özeti, ürün ve uygulama kimliği, erişim durumu, test/gerçek işlem ayrımı ve doğrulama zamanları tutulur. Ham satın alma belirteci uygulamamızın veritabanında saklanmaz veya uygulama günlüklerine bilerek yazılmaz. Google Play'den gelen iptal ve iade bildirimleri, erişimin düzeltilmesi ve kötüye kullanımı önlemek için işlenebilir. Satın alma durumu düzenli olarak yeniden kontrol edilebilir.
+
+Doğrulanmış erişimin sınırlı süre çevrimdışı kullanılabilmesi için Android'in şifreli deposunda cihazınıza bağlı, en fazla 24 saatlik erişim kaydı tutulur. Bu kayıt ham satın alma belirteci içermez. Telefon yeniden başlatıldığında veya bu süre dolduğunda yeniden çevrimiçi doğrulama gerekir. İade/iptal sonrası erişim kaldırılabilir. Satın alımları geri yükleme, aynı Google Play hesabındaki uygun satın alımı kontrol eder; çalışma geçmişini geri getirmez.
+
+4. Hizmet sağlayıcılar ve teknik kayıtlar
+Google Play ödeme, satın alma kayıtları ve dağıtım hizmetini; Supabase satın alma doğrulama altyapısını sağlar. Ağ bağlantıları sırasında IP adresi, istek zamanı ve teknik hata bilgileri gibi kayıtlar altyapı sağlayıcıları tarafından güvenlik ve işletim amaçlarıyla işlenebilir. Bu bilgilerden reklam profili veya konum analizi üretmiyoruz. Hizmet sağlayıcıların kendi gizlilik koşulları da geçerlidir. Sunucular ve sağlayıcılar Türkiye dışında bulunabilir. Verilerinizi reklam amacıyla satmıyoruz.
+
+5. Yedekleme ve silme
+Android otomatik uygulama yedekleme/cihaz aktarımı kapalıdır. Uygulamadaki yedekleme aracıyla kendi seçtiğiniz konuma dosya aktarabilirsiniz. Bu yedek dosyası şifrelenmez; bulut klasörü seçerseniz dosya seçtiğiniz hizmete yüklenebilir. Yedek dosyasının saklanması ve paylaşımı sizin kontrolünüzdedir. Yedeğinizi güvenli tutun.
+
+Uygulama verilerini cihaz ayarlarından temizlemek veya uygulamayı kaldırmak yerel çalışma kayıtlarını siler. Dışarı aktardığınız yedekleri ayrıca silmeniz gerekir. Yerel silme, Google Play satın alma kaydını veya sunucudaki doğrulama kayıtlarını kendiliğinden silmez; satın alımın iadesi anlamına gelmez.
+
+6. Saklama ve talepler
+Yerel çalışma kayıtları siz silene kadar cihazda kalır. Sunucudaki satın alma doğrulama ve iptal özeti kayıtları, erişim hakkını doğrulama, iadeleri uygulama ve kötüye kullanımı önleme ihtiyaçları sürdüğü sürece tutulur; bu sürümde otomatik süreli silme uygulanmaz. Google'ın kendi işlem kayıtları Google'ın saklama koşullarına tabidir.
+
+Erişim, düzeltme veya silme talebinizi fevziucak.dev@gmail.com adresine iletebilirsiniz. Konuya “Kaymakamlık — veri talebi” yazmanız yeterlidir. Satın alımla ilgili talebin doğrulanması gerekirse Google Play sipariş numaranız istenebilir; şifre, kart bilgisi veya servis anahtarı göndermeyin. Talebin kapsamı, hak sahipliğinin doğrulanması ve korunması gereken kayıtlar değerlendirilerek size dönüş yapılır. Doğrulama kaydı silinse bile Google Play'den yeniden geri yükleme yapmanız yeni bir doğrulama kaydı oluşturabilir.
+
+7. Güvenlik ve değişiklikler
+Sunucu iletişimi HTTPS üzerinden yapılır. Satın alma kayıtları genel kullanıcılara açık değildir; erişim doğrulaması sunucu tarafında yapılır. Hiçbir sistem için mutlak güvenlik garantisi verilemez. Uygulamanın veri işleme biçimi değiştiğinde bu metin ve mağaza beyanları güncellenir. Güncel politikanın bir kopyasına uygulamada “Uygulama hakkında → Gizlilik politikası” yoluyla erişebilirsiniz.

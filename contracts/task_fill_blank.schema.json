@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exam-platform.local/schemas/task_fill_blank.schema.json",
+  "title": "Fill Blank Task Schema",
+  "type": "object",
+  "properties": {
+    "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+    "template": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blanks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "tolerance": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["answers"]
+      },
+      "minItems": 1
+    },
+    "distractors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": ["template", "blanks"],
+  "additionalProperties": false
+}

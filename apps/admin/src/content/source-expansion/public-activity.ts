@@ -1,0 +1,163 @@
+import { expansion } from './shared.ts';
+
+export const services = expansion('services', 'İdare Hukuku', 'Kamu hizmeti ve gördürülme usulleri', 'admin', [
+ ['principles','PDF s.50–51; Çıtlak PDF s.22','Süreklilik, uyarlanabilirlik, eşitlik; kamu hizmetinin ücretli olabilmesi.'],
+ ['delivery','PDF s.50–51; Çıtlak PDF s.21–22','Emanet, ruhsat, müşterek emanet ve imtiyaz ayrımları.'],
+], {
+ quiz: [
+  [1,'principles','Bir kamu hizmetinin, niteliğinin gerektirdiği düzen içinde kesintisiz yürütülmesi aşağıdaki ilkelerden hangisiyle açıklanır?','Süreklilik','Süreklilik her hizmetin mutlaka günün yirmi dört saati sunulması demek değildir.',['Uyarlanabilirlik','Tarafsızlık','Bedelsizlik','Yetki genişliği']],
+  [2,'principles','Kamu hizmetinin yöntemlerinin teknolojik gelişmelere ve değişen toplumsal ihtiyaçlara göre yenilenmesi hangi ilkeyle doğrudan ilgilidir?','Uyarlanabilirlik','Hizmetin değişen koşullara uydurulması değişkenlik ilkesidir.',['Süreklilik','İdari vesayet','Kanuni hâkim güvencesi','Bedelsizlik']],
+  [2,'principles','Aynı hukuki koşulları taşıyan başvurucuların kamu hizmetinden aynı esaslarla yararlandırılması hangi ilkenin gereğidir?','Eşitlik','Hizmetten yararlanma koşulları aynı olan kişiler arasında keyfi farklılık yapılmaz.',['Yetki devri','İmtiyaz','Öngörülmezlik','Yerindelik']],
+  [1,'delivery','Bir belediyenin bir hizmeti kendi personeli, araçları ve örgütüyle yürütmesi hangi usule örnektir?','Emanet','İdare hizmeti doğrudan kendi imkânlarıyla görmektedir.',['Ruhsat','İltizam','Müşterek emanet','İmtiyaz']],
+  [2,'delivery','Bir hizmetin özel kişiye, idareyle sözleşme kurulmadan tek yanlı izinle gördürülmesi hangi usuldür?','Ruhsat','Burada belirleyici özellik tek yanlı izindir.',['İmtiyaz','İltizam','Müşterek emanet','Emanet']],
+  [3,'delivery','Bir hizmet özel kişiye gördürülmekte, masraf ve zarar idareye ait olmakta, özel kişiye gelirden pay verilmektedir. Bu model aşağıdakilerden hangisidir?','Müşterek emanet','Masraf ve zarar idarede, gelirden pay özel kişidedir. İmtiyazda kâr ve zarar işletendedir.',['Emanet','Ruhsat','İmtiyaz','İltizam']],
+ ],
+ trueFalse: [
+  [1,'principles','Süreklilik ilkesi, niteliği ne olursa olsun bütün hizmetlerin yirmi dört saat sunulmasını gerektirir.','false','Hizmetin niteliğine uygun düzenli devamlılık esas alınır.'],
+  [1,'principles','Uyarlanabilirlik, kamu hizmetinin değişen ihtiyaçlara göre yenilenmesini destekler.','true','Hizmetin eski yöntemde dondurulması beklenmez.'],
+  [2,'principles','Hizmetin ücretli olması, tek başına onun kamu hizmeti niteliğini ortadan kaldırır.','false','Kamu hizmeti ile bedelsizlik aynı kavram değildir; mevzuata uygun ücret alınabilir.'],
+  [1,'delivery','Emanet usulünde idare hizmeti kendi örgütü ve kaynaklarıyla yürütür.','true','Özel kişiye sözleşmeyle gördürme değildir.'],
+  [2,'delivery','Ruhsat usulünün temelinde idareyle özel kişi arasında mutlaka iki taraflı sözleşme bulunur.','false','Ruhsat tek yanlı izne dayanır.'],
+  [2,'delivery','Müşterek emanette masraf ve zararın idarede kalması, imtiyazdan ayrımı sağlayan unsurlardandır.','true','Kâr ve zararın işletende olduğu modelle karıştırılmaz.'],
+ ],
+ fillBlank: [
+  [1,'principles','Hizmetin niteliğine uygun düzenli biçimde devam etmesi ____ ilkesidir.','süreklilik','Kesintisizliğin biçimi hizmetin niteliğine göre değerlendirilir.',['uyarlanabilirlik','vesayet','bedelsizlik']],
+  [1,'principles','Yeni teknolojilere uygun hizmet yöntemleri geliştirilmesi ____ ilkesiyle ilgilidir.','uyarlanabilirlik','Değişkenlik olarak da adlandırılır.',['tarafsızlık','yetki devri','emanet']],
+  [1,'principles','Aynı durumdaki yararlanıcılara aynı esasların uygulanması ____ ilkesine dayanır.','eşitlik','Keyfi ayrım yapılmaması esastır.',['iltizam','resen icra','tahkim']],
+  [1,'delivery','İdarenin hizmeti kendi personeli ve araçlarıyla görmesi ____ usulüdür.','emanet','Doğrudan idari örgüt tarafından görülür.',['ruhsat','imtiyaz','müşterek emanet']],
+  [2,'delivery','Sözleşmesiz ve tek yanlı izinle özel kişiye hizmet gördürülmesi ____ usulüdür.','ruhsat','İzin ile sözleşme birbirinden ayrılır.',['iltizam','imtiyaz','emanet']],
+  [2,'delivery','Masraf ve zararın idarede, gelirden payın işletende olduğu model ____ olarak adlandırılır.','müşterek emanet','Risk dağılımı belirleyicidir.',['imtiyaz','ruhsat','emanet']],
+ ],
+ flashcard: [
+  [1,'principles','Süreklilik: her hizmet aynı saatlerde mi?','Hizmet, kendi niteliğinin gerektirdiği düzen içinde devam eder; bütün hizmetlerin yirmi dört saat sunulması şart değildir.','Okul ile acil yardımın zaman düzeni aynı olmayabilir.'],
+  [1,'principles','Uyarlanabilirlik: yöntemler değişebilir','Kamu hizmeti, yeni ihtiyaçlara ve teknik gelişmelere göre yeniden düzenlenebilir.','Kullanıcı, eski yöntemin değişmeden sürmesini mutlak hak sayamaz.'],
+  [1,'principles','Eşitlik ve ücret','Aynı koşullardaki kişiler aynı esaslarla yararlanır. Bir hizmetten kanuna uygun ücret alınması kamu hizmeti niteliğini kendiliğinden kaldırmaz.','Eşitlik ile mutlak bedelsizlik ayrıdır.'],
+  [1,'delivery','Emanet: idare kendisi yapar','Kamu hizmeti idarenin kendi örgütü, personeli ve araçlarıyla yürütülür.','Müşterek emanetle karıştırma.'],
+  [1,'delivery','Ruhsat: sözleşme değil izin','Özel kişi hizmeti, idarenin tek yanlı izni altında yürütür.','Denetim ve ilgili mevzuat devam eder.'],
+  [1,'delivery','Müşterek emanet: risk kimde?','Masraf ve zarar idareye aittir; özel kişi hizmeti görür ve gelirden pay alır.','İmtiyazda kâr ve zarar özel kişidedir.'],
+ ],
+ recall: [
+  [1,'principles','Hizmetin düzenli devamı için kullanılan ilkeyi söyle.','Süreklilik.','Hizmetin niteliğine uygunlukla birlikte düşün.'],
+  [1,'principles','Değişen ihtiyaçlara uyumun diğer adını hatırla.','Değişkenlik veya uyarlanabilirlik.','Yöntemlerin değişebilmesi kamu hizmetinin ilkesidir.'],
+  [2,'principles','Kamu hizmeti ile ücret alınması arasında mutlak bir çelişki var mı?','Hayır; ilgili hukuk kuralları çerçevesinde kamu hizmeti ücretli olabilir.','Ücret tek başına hizmeti özel faaliyet yapmaz.'],
+  [1,'delivery','İdarenin kendi araçlarıyla doğrudan gördüğü hizmetin usulünü hatırla.','Emanet.','Özel işletici aranmamıştır.'],
+  [1,'delivery','Özel kişiye sözleşmesiz izinle hizmet gördürmenin adını söyle.','Ruhsat usulü.','İzin tek yanlıdır.'],
+  [2,'delivery','Müşterek emanette zarar ve gelir payı nasıl dağılır?','Masraf ve zarar idarede, gelirden pay özel kişidedir.','Sözleşme türünü risk dağılımından ayır.'],
+ ],
+ compass: [
+  [1,'principles','Bir okul yaz tatilinde ders yapmadığı için “süreklilik kesinlikle ihlal edildi” deniyor. Doğru yaklaşım hangisidir?','Hizmetin niteliği ve öngörülen çalışma düzeni değerlendirilmelidir.','Süreklilik bütün hizmetlerin her saat çalışması değildir.',['Her kamu hizmeti her gün yirmi dört saat açıktır.','Okullar hiçbir zaman kamu hizmeti değildir.','Tatil yalnız imtiyaz sözleşmesiyle mümkün olur.','Süreklilik yalnız özel hastanelere uygulanır.']],
+  [2,'principles','Kurum, eski başvuru yöntemini dijital sisteme dönüştürmek istiyor. Değişimin ilkesel dayanağı hangisidir?','Uyarlanabilirlik','Hizmetin yeni koşullara uygun hâle getirilmesi amaçlanır; erişilebilirlik ayrıca korunur.',['Hukuki sonuçların geçmişe alınması','Vesayet yetkisinin sona ermesi','Bedelsizliğin zorunlu kaldırılması','Yetki gaspının meşrulaştırılması']],
+  [2,'principles','Aynı şartları taşıyan iki başvurucuya sırf yöneticinin kişisel tercihiyle farklı hizmet koşulları uygulanıyor. Hangi ilke özellikle sorgulanır?','Eşitlik ve tarafsızlık','Farklı muamele için hukuken haklı neden bulunmalıdır.',['Öngörülmezlik','Resen icra','Müşterek emanet','Yetki genişliği']],
+  [1,'delivery','Belediye hizmeti dış şirkete devretmeden kendi işçileri ve araçlarıyla yürütecek. Usul notuna ne yazılır?','Emanet','Kendi örgütüyle doğrudan görülmektedir.',['İltizam','İmtiyaz','Ruhsat','Müşterek emanet']],
+  [2,'delivery','Hizmet için özel işleticiye tek yanlı izin verilmiş; sözleşme yapılmamış. Uygun tasnif hangisidir?','Ruhsat usulü','Sözleşmenin yokluğu ve tek yanlı izin belirleyicidir.',['Müşterek emanet usulü','İmtiyaz usulü','İltizam usulü','Doğrudan emanet usulü']],
+  [3,'delivery','Bir editör masraf ve zararın idarede kaldığı, işleticiye gelirden pay verilen modeli imtiyaz diye yazmış. Hangi düzeltme gerekir?','Verilen risk dağılımı müşterek emanete uygundur.','İmtiyazın kâr ve zarar dağılımı farklıdır.',['Bu özellikler yalnız ruhsata uygundur.','Risk dağılımının hiçbir önemi yoktur.','Özel işletici varsa daima emanet olur.','Gelirden pay alınması her durumda kamulaştırmadır.']],
+ ],
+});
+
+export const police = expansion('police', 'İdare Hukuku', 'Kolluk, kamu düzeni ve ölçülülük', 'admin', [
+ ['order','PDF s.61–62','Güvenlik, dirlik ve esenlik, genel sağlık; genel ve özel idari kolluk.'],
+ ['function','PDF s.61–63; Anayasa m.13 ve 34','Faaliyetin amacı bakımından idari/adli kolluk, bildirim/izin ayrımı; ölçülü müdahale.'],
+], {
+ quiz: [
+  [1,'order','Gece saatlerinde çevredeki kişilerin huzurunu bozan gürültünün önlenmesi, kamu düzeninin hangi unsuruyla en doğrudan ilgilidir?','Dirlik ve esenlik','Gürültü ve benzeri dışsal rahatsızlıkların önlenmesi huzurla ilgilidir.',['Genel sağlık','Yargı bağımsızlığı','Mali istikrar','Siyasi katılım']],
+  [1,'order','Bulaşıcı hastalıkların yayılmasını önlemeye yönelik kolluk tedbirleri hangi unsura dayanır?','Genel sağlık','Toplumun sağlık tehlikelerinden korunması amaçlanır.',['Dirlik ve esenlik','Yargısal denetim','İdari özerklik','Bütçe dengesi']],
+  [2,'function','Bir suçun delillerini toplamak amacıyla Cumhuriyet savcısının talimatıyla yürütülen faaliyet aşağıdakilerden hangisidir?','Adli kolluk','Ceza soruşturmasının amacı ve adli makamın talimatı belirleyicidir.',['Genel idari kolluk','Özel idari kolluk','Siyasi kolluk','Hizmet yerinden yönetimi']],
+  [2,'function','Henüz bir suç soruşturması söz konusu olmaksızın, kalabalık alanda can ve mal güvenliğini korumak için yürütülen önleyici faaliyet hangi niteliktedir?','İdari kolluk','Amaç kamu düzenini önleyici biçimde korumaktır.',['Adli kolluk','Yargısal faaliyet','Özel hukuk sözleşmesi','Mali denetim']],
+  [2,'function','Bir temel hakkı sınırlayan tedbirin, amacı gerçekleştirmeye elverişli olması yanında daha hafif yeterli araç bulunup bulunmadığının incelenmesi hangi ilkeyle ilgilidir?','Ölçülülük','Elverişlilik, gereklilik ve orantılılık ölçülülük değerlendirmesinin parçalarıdır.',['Hiyerarşi','Yetki devri','Bedelsizlik','İltizam']],
+  [3,'function','Önceden haber verme yükümlülüğü bulunan bir faaliyet için idarenin olumlu onayı kurucu şart olarak aranmıyorsa hangi usul söz konusudur?','Bildirim usulü','Haber verme ile önceden izin alma aynı şey değildir.',['İzin usulü','İmtiyaz usulü','Müşterek emanet usulü','Yetki devri usulü']],
+ ],
+ trueFalse: [
+  [1,'order','Toplumun bulaşıcı hastalıklardan korunması genel sağlık unsuruyla ilgilidir.','true','Kamu düzeninin sağlık boyutudur.'],
+  [1,'order','Gürültü kaynaklı huzursuzluğun önlenmesi, dirlik ve esenlikle ilgisizdir.','false','Dirlik ve esenliğin klasik örneklerindendir.'],
+  [2,'function','Aynı kolluk görevlisi yürüttüğü görevin amacı değiştiğinde idari veya adli kolluk faaliyeti yapabilir.','true','Nitelik yalnız üniformaya göre değil faaliyete göre belirlenir.'],
+  [2,'function','İdari kolluk, yalnız suç delillerini toplama faaliyeti olarak tanımlanır.','false','İdari kolluğun amacı önleyici kamu düzeni faaliyetidir.'],
+  [2,'function','Bildirim, her durumda idarenin önceden olumlu izin vermesini gerektirir.','false','Bildirim ile izin ayrıdır.'],
+  [2,'function','Kamu düzeni amacı, temel hak sınırlamasında ölçülülük incelemesini gereksiz kılar.','false','Meşru amaç tek başına müdahaleyi ölçülü yapmaz.'],
+ ],
+ fillBlank: [
+  [1,'order','Gürültü ve benzeri huzur bozucu etkilerin önlenmesi ____ unsuruyla ilgilidir.','dirlik ve esenlik','Toplumsal huzurun dışsal boyutu korunur.',['genel sağlık','yasama yetkisi','idari özerklik']],
+  [1,'order','Gıda güvenliğini koruyan tedbirler kamu düzeninin ____ boyutundadır.','genel sağlık','Toplumun sağlık riskleri azaltılır.',['dirlik ve esenlik','yargı bağımsızlığı','mali denge']],
+  [2,'function','Savcının yönetimindeki suç delili toplama faaliyeti ____ kolluktur.','adli','Ceza soruşturmasına yöneliktir.',['idari','siyasi','mahallî']],
+  [1,'function','Kamu düzenini tehlikeye karşı önleyici koruma faaliyeti ____ kolluk olarak nitelenir.','idari','Belirli ceza soruşturmasının delilleri esas alınmamaktadır.',['adli','yasama','yargısal']],
+  [2,'function','Faaliyet öncesinde haber verme, olumlu onay aranmıyorsa ____ usulüdür.','bildirim','Haber verme izinle aynı değildir.',['izin','imtiyaz','emanet']],
+  [2,'function','Daha hafif fakat yeterli araç olup olmadığını değerlendirmek ____ ilkesinin gereklilik boyutudur.','ölçülülük','Gereğinden ağır müdahale kullanılmamalıdır.',['hiyerarşi','vesayet','bedelsizlik']],
+ ],
+ flashcard: [
+  [1,'order','Kamu düzeninin üç klasik unsuru','Güvenlik, dirlik ve esenlik, genel sağlık.','Kaynakların ek unsurlar konusunda kullandığı tasnifler değişebilir; bu kart klasik üçlüye ilişkindir.'],
+  [1,'order','Dirlik ve esenlik: gündelik huzur','Gürültü, kötü koku ve benzeri dışsal huzur bozucu etkilerin önlenmesidir.','Sağlık riski ayrıca genel sağlık yönünden değerlendirilebilir.'],
+  [1,'function','İdari ve adli kolluk: amaç ayrımı','İdari kolluk kamu düzenini koruyucu ve önleyicidir; adli kolluk belirli suçun soruşturulmasına ve delillere yönelir.','Görevlinin kimliği tek başına nitelik belirlemez.'],
+  [1,'function','Bildirim ve izin','Bildirimde yetkili makama haber verilir. İzinde faaliyetten önce olumlu idari karar aranır.','Bir hak için bildirim öngörülmesi, otomatik olarak izin şartı demek değildir.'],
+  [1,'function','Ölçülülüğün üç sorusu','Araç elverişli mi? Gerekli mi? Getirdiği yük ile amaç arasında uygun denge var mı?','Kamu düzeni gerekçesi tek başına bütün tedbirleri haklılaştırmaz.'],
+  [1,'order','Genel ve özel idari kolluk','Genel kolluk genel kamu düzeniyle; özel kolluk belirli hizmet veya yer bakımından özel kurallarla ilgilidir.','Özel idari kolluk, adli kollukla özdeş değildir.'],
+ ],
+ recall: [
+  [1,'order','Klasik kamu düzeni üçlüsünü hatırla.','Güvenlik, dirlik ve esenlik, genel sağlık.','Tasnif kapsamı belirtilmiştir.'],
+  [1,'order','Salgın önleme tedbirinin doğrudan ilgili olduğu unsuru söyle.','Genel sağlık.','Salgınların yayılmasını önleme amacı vardır.'],
+  [2,'function','İdari/adli kolluk ayrımında görevlinin kimliği dışında neye bakılır?','Yürütülen faaliyetin amacı ve hukuki işlevine.','Suç soruşturması ile önleyici düzen korumasını ayır.'],
+  [2,'function','Bildirim ile izin arasındaki kurucu farkı hatırla.','Bildirim haber vermedir; izinde olumlu idari onay aranır.','İzin varsayımı her bildirim düzenine taşınmaz.'],
+  [2,'function','Ölçülülüğün alt ölçütlerini say.','Elverişlilik, gereklilik ve orantılılık.','İstenen amaçla müdahalenin ağırlığı karşılaştırılır.'],
+  [1,'order','Özel idari kolluk hangi kapsamla ayrılır?','Belirli hizmet veya yer için özel kamu düzeni kurallarıyla.','Özel sözcüğü özel şirket anlamına gelmez.'],
+ ],
+ compass: [
+  [1,'order','Gece boyunca yüksek ses çıkaran işletme için yalnız huzur bozucu etki inceleniyor. İnceleme hangi başlıkta yapılmalıdır?','Dirlik ve esenlik','Varsayımda doğrudan sağlık veya ceza soruşturması değil huzur etkisi verilmiştir.',['Adli soruşturma','Yargı bağımsızlığı','İdari özerklik','Bütçe hakkı']],
+  [1,'order','Gıda kaynaklı salgının yayılmasını önlemek üzere denetim planlanıyor. En doğrudan kamu düzeni dayanağı hangisidir?','Genel sağlık','Topluma yayılan sağlık riskine yöneliktir.',['Kolektif işlem','Hukuki güvenlik','Mali disiplin','Yerindelik']],
+  [2,'function','Bir polis sabah önleyici güvenlik görevi, öğleden sonra savcının talimatıyla suç delili toplama görevi yapıyor. Doğru değerlendirme hangisidir?','İlk faaliyet idari, ikinci faaliyet adli kolluk niteliğinde olabilir.','Faaliyetin işlevi değişmektedir.',['İkisi de üniforma aynı olduğu için zorunlu olarak adlidir.','İkisi de görevli aynı olduğu için zorunlu olarak idaridir.','Adli kolluk yalnız hâkim tarafından yapılabilir.','Polis hiçbir durumda idari kolluk yapamaz.']],
+  [2,'function','Haber verme düzenine tabi hak kullanımında “bildirim yaptım, izin belgesi beklemeliyim” deniyor. Kavramsal düzeltme hangisidir?','Bildirim olumlu izin şartıyla özdeş değildir.','Somut mevzuattaki koşullar korunur; kavramlar birbirinin yerine kullanılmaz.',['Her bildirim aynı zamanda imtiyazdır.','Bildirim her durumda sözleşmedir.','Bildirim ancak suç işlendiğinde yapılır.','Bildirim idarenin tüm yetkilerini kaldırır.']],
+  [3,'function','İki tedbir de riski yeterince önlüyor; biri hakka çok daha az müdahale ediyor. Tercihte hangi ölçüt özellikle uygulanmalıdır?','Gereklilik kapsamında daha hafif yeterli araç değerlendirilmelidir.','Aynı amaca yeterli daha hafif araç varken ağır müdahale ayrıca gerekçelendirilmelidir.',['En ağır tedbir daima daha hukuka uygundur.','Kamu düzeni varsa araç karşılaştırması yapılamaz.','Yalnız tedbirin adı belirleyicidir.','Maliyet yüksekse hiçbir tedbir denetlenemez.']],
+  [2,'order','Bir denetimin belirli sektöre ilişkin özel kurallara dayanması, onu otomatik olarak adli kolluk yapar mı?','Hayır; özel idari kolluk faaliyeti olabilir.','Sektörel uzmanlık ile ceza soruşturması ayrı ölçütlerdir.',['Evet; özel olan bütün görevler adlidir.','Evet; her sektör denetimi ceza davasıdır.','Hayır; hiçbir özel kolluk olamaz.','Hayır; bütün denetimler yalnız yasama faaliyetidir.']],
+ ],
+});
+
+export const liability = expansion('liability', 'İdare Hukuku', 'İdarenin mali sorumluluğu', 'admin', [
+ ['fault','PDF s.64–65; Anayasa m.125','Hizmetin kötü, geç veya hiç işlememesi; anonim hizmet kusuru.'],
+ ['noFault','PDF s.66–67','Risk ve kamu külfetleri karşısında eşitlik; zarar ve nedensellik. Sosyal risk istisnaları bu partide yoktur.'],
+], {
+ quiz: [
+  [1,'fault','Bir kamu hizmetinin makul süreden belirgin biçimde geç yerine getirilmesi, kusurlu sorumluluk bakımından hangi kavrama örnektir?','Hizmetin geç işlemesi','Gecikme hizmetin işleyişindeki aksaklıktır.',['Mesleki risk','Fedakârlığın denkleştirilmesi','Mücbir sebep','Hizmetin kaldırılması']],
+  [2,'fault','Bir kamu hizmetinin işleyişindeki örgütsel aksaklık kanıtlanmış, ancak kusurlu personel tek tek belirlenememiştir. Bu durum için hangi ifade doğrudur?','Hizmet kusuru anonim nitelikte değerlendirilebilir.','Hizmet kusurunu mutlaka belirli memura yüklemek gerekmez.',['Personel adı yoksa sorumluluk her durumda kalkar.','Her örgütsel aksaklık mücbir sebeptir.','Hizmet kusuru yalnız yasama organına yüklenir.','Anonim kusur yalnız özel sözleşmelerde mümkündür.']],
+  [2,'noFault','İdarenin tehlikeli araç ve faaliyetlerinden kaynaklanan zararların, kusur şartı aranmaksızın karşılanması hangi ilkeyle açıklanabilir?','Risk ilkesi','Tehlikeli faaliyetin doğurduğu özel risk esas alınır; diğer sorumluluk şartları ayrıca değerlendirilir.',['Yetki genişliği','İdari vesayet','Hiyerarşi','Bedelsizlik']],
+  [3,'noFault','Kamu yararına yürütülen hukuka uygun faaliyet, belirli kişiye olağandışı ve özel külfet yüklemiştir. Bu varsayım hangi sorumluluk dayanağına en uygundur?','Fedakârlığın denkleştirilmesi','Toplum için sağlanan yararın özel ve olağandışı yükü tek kişide bırakılmaz.',['Yetki gaspı','Hizmetin geç işlemesi','Kişisel husumet','Yetki devri']],
+  [2,'noFault','Aşağıdaki ifadelerden hangisi kusursuz sorumluluğun genel mantığına uygundur?','Kusur kanıtlanmasa da diğer şartlarla sorumluluk doğabilir.','Kusursuz sorumluluk, zarar ve bağlantı gibi şartların bütünüyle aranmaması değildir.',['Zarar yokken de her durumda tazminat ödenir.','İdareyle herhangi bir bağlantı kurulması gereksizdir.','Yalnız hukuka aykırı işlemlerde uygulanır.','Hizmet kusurunun başka adıdır.']],
+  [3,'noFault','Zarar görenin davranışı zararın tek nedeni olmuş ve idari faaliyetle nedensellik bağını kesmiştir. Genel sorumluluk şartları açısından hangi sonuç gündeme gelir?','İdarenin sorumluluğu kalkabilir.','Yalnız kusurlu davranışın varlığı değil, bağın kesilmesi varsayımı verilmiştir.',['İdarenin sorumluluğu mutlaka iki katına çıkar.','Hizmet kusuru kendiliğinden kanıtlanır.','Her zarar artık imtiyaz sözleşmesine dönüşür.','Nedensellik hiçbir sorumluluk türünde önemli değildir.']],
+ ],
+ trueFalse: [
+  [1,'fault','Hizmetin kötü, geç veya hiç işlememesi hizmet kusuru incelemesinin klasik görünümleridir.','true','Hizmetin işleyişindeki aksaklık esas alınır.'],
+  [2,'fault','Hizmet kusurunda kusuru işleyen memurun adının bilinmesi her durumda zorunludur.','false','Hizmet kusuru anonim ve örgütsel nitelikte olabilir.'],
+  [2,'noFault','İdarenin işleminin hukuka uygun olması, kusursuz sorumluluk ihtimalini tek başına dışlamaz.','true','Hukuka uygun faaliyet de özel zarar doğurabilir.'],
+  [2,'noFault','Kusursuz sorumlulukta hiçbir zarar bulunmasına gerek yoktur.','false','Kusur şartı ile zarar şartı ayrı şeylerdir.'],
+  [2,'noFault','Kamu külfetleri karşısında eşitlik, özel ve olağandışı yükün denkleştirilmesiyle ilgilidir.','true','Herkesin yararına faaliyetin belirli kişide yoğunlaşan yükü esas alınır.'],
+  [3,'noFault','Zarar görenin kusurunun tespiti, nedensellik etkisi incelenmeden her olayda bütün sorumluluğu kaldırır.','false','Kusurun zarara ve bağa etkisi somut olayda değerlendirilir.'],
+ ],
+ fillBlank: [
+  [1,'fault','Kamu hizmetinin gereği gibi yürütülmemesi ____ kusuru kapsamında incelenir.','hizmet','Örgütlenme ve işleyişteki aksaklık esastır.',['yasama','seçim','sözleşme']],
+  [2,'fault','Belirli personele bağlanması zorunlu olmayan hizmet kusuru ____ niteliktedir.','anonim','Kusur hizmetin örgütlenmesi veya işleyişindedir.',['mutlak kişisel','yasama kaynaklı','sözleşmesiz']],
+  [2,'noFault','Tehlikeli faaliyetlerden doğan özel zarar, kusursuz sorumlulukta ____ ilkesiyle ilişkilidir.','risk','Tehlikenin yükünün dağılımı değerlendirilir.',['hiyerarşi','yetki devri','bedelsizlik']],
+  [2,'noFault','Hukuka uygun faaliyetin özel ve olağandışı külfetinin giderilmesi ____ ile açıklanır.','fedakârlığın denkleştirilmesi','Kamu külfetleri karşısında eşitlik olarak da adlandırılır.',['yetki gaspı','kanuni hâkim','vesayet']],
+  [1,'noFault','Davranış ile zarar arasındaki neden-sonuç ilişkisi ____ bağıdır.','nedensellik','İlliyet bağı da denir.',['hiyerarşi','vesayet','statü']],
+  [2,'fault','Hizmetin makul sürede yapılmaması, hizmetin ____ işlemesi olarak ifade edilir.','geç','Gecikme görünümüdür.',['iyi','kolektif','zımni']],
+ ],
+ flashcard: [
+  [1,'fault','Hizmet kusuru: üç görünüm','Hizmetin kötü işlemesi, geç işlemesi veya hiç işlememesi.','Her aksaklığın şartları somut olayda incelenir.'],
+  [1,'fault','Anonim kusur','Hizmet kusuru belirli memurun kişisel kusuru ortaya konulmadan da hizmetin işleyişi üzerinden incelenebilir.','İdarenin örgütsel aksaklığı gözden kaçırılmamalıdır.'],
+  [1,'noFault','Kusursuz sorumluluk neyi kaldırır?','Kusurun kanıtlanması gereğini kaldırabilir; zarar ve ilgili diğer sorumluluk şartlarını ortadan kaldırmaz.','Her zarar otomatik olarak tazmin edilmez.'],
+  [1,'noFault','Risk ilkesi','Tehlikeli idari faaliyet veya araçların doğurduğu özel riskler için kusur aranmadan sorumluluk değerlendirilebilir.','Somut bağlantı ve diğer şartlar korunur.'],
+  [1,'noFault','Fedakârlığın denkleştirilmesi','Kamu yararına hukuka uygun faaliyetin belirli kişide yoğunlaşan özel ve olağandışı külfeti giderilir.','Sıradan ve herkese düşen yükle ayrım önemlidir.'],
+  [1,'noFault','Nedensellik: bağlantıyı ara','Zarar ile sorumluluğa dayanak faaliyet arasındaki neden-sonuç ilişkisini incele.','Sosyal risk ve özel kanun rejimleri bu kartın kapsamı dışındadır.'],
+ ],
+ recall: [
+  [1,'fault','Hizmet kusurunun üç klasik görünümünü say.','Kötü işleme, geç işleme ve hiç işlememe.','Sadece işlemin hukuki adı değil, hizmetin işleyişi değerlendirilir.'],
+  [2,'fault','Hizmet kusurunun anonim olması ne anlama gelir?','Belirli personelin kusuruna mutlaka bağlanmadan hizmetteki aksaklığın incelenebilmesi.','Örgütsel nitelik korunur.'],
+  [2,'noFault','Hukuka uygun idari faaliyet yine de tazminat doğurabilir mi?','Evet; kusursuz sorumluluğun şartları oluşabilir.','Hukuka uygunluk ile zarar yükünün dağılımı farklı meselelerdir.'],
+  [2,'noFault','Tehlikeli faaliyetin özel riskine dayalı ilkeyi hatırla.','Risk ilkesi.','Kusur şartı aranmayan sorumluluk dayanaklarındandır.'],
+  [2,'noFault','Özel ve olağandışı kamu külfetini denkleştiren ilkenin iki adını söyle.','Fedakârlığın denkleştirilmesi; kamu külfetleri karşısında eşitlik.','Hukuka uygun faaliyetten doğan özel yük esastır.'],
+  [3,'noFault','Zarar görenin kusurunu değerlendirirken neden-sonuç bakımından hangi soruyu sorarsın?','Zarara ne ölçüde etkili oldu; nedensellik bağını kesti mi?','Kusurun varlığından otomatik tam sorumsuzluk çıkarılmaz.'],
+ ],
+ compass: [
+  [1,'fault','Kurumun görevli birimleri arasında dosya sürekli kayboluyor ve hizmet makul sürede verilemiyor. Hangi başlık ilk incelemeye uygundur?','Hizmetin geç işlemesi','Varsayım örgütsel gecikmeyi tarif etmektedir.',['İmtiyaz bedeli','İdari vesayet','Yetki gaspı','Mücbir sebebin zorunlu varlığı']],
+  [2,'fault','Hizmette kusur kanıtlanıyor; personelin hangisinin hatası olduğu belirlenemiyor. Nasıl ilerlenmelidir?','Örgütsel ve anonim hizmet kusuru değerlendirmesi yapılmalıdır.','Personelin adının belirlenememesi tek başına hizmet kusurunu dışlamaz.',['İdare hiçbir durumda sorumlu olamaz.','Zararın varlığı araştırılmamalıdır.','Dosya mutlaka yasama faaliyeti sayılmalıdır.','Bütün kusurlar otomatik olarak mücbir sebeptir.']],
+  [2,'noFault','Tehlikeli idari araç zarar doğuruyor; bakım kusuru kanıtlanamıyor. Doğru yaklaşım hangisidir?','Diğer şartlarla birlikte risk esaslı kusursuz sorumluluk incelenebilir.','Kusur ispatlanamaması bütün sorumluluk dayanaklarını otomatik kaldırmaz.',['Kusur yoksa her durumda tazminat imkânsızdır.','Zarar yokmuş gibi kabul edilmelidir.','İdarenin her faaliyeti için sınırsız sorumluluk vardır.','Araç kullanımı yalnız özel hukuk konusu olabilir.']],
+  [3,'noFault','Hukuka uygun kamu projesi, toplum yararına rağmen tek kişiye özel ve olağandışı yük getiriyor. Hangi dayanak öncelikle incelenir?','Kamu külfetleri karşısında eşitlik','Kusurlu davranış varsayılmadığı için özel külfetin dağılımı incelenir.',['Yetki gaspı','Savunma alınmaması','İşlemin zımni kurulması','İmtiyazcının seçimi']],
+  [2,'noFault','“Kusursuz sorumluluk varsa zarar kanıtlamaya gerek yok.” notunu nasıl düzeltirsin?','Kusur şartının aranmaması, zarar şartını kaldırmaz.','Ayrı sorumluluk unsurları karıştırılmıştır.',['Not doğrudur; tazminat zararsız da zorunludur.','Kusursuz sorumluluk yalnız disiplin cezasıdır.','Zarar yalnız hiyerarşik üstte aranır.','Kusur yoksa nedensellik her durumda otomatik ispatlanır.']],
+  [3,'noFault','Zarar görenin davranışının tek neden olduğu ve idareyle bağı kestiği açıkça belirtiliyor. Nasıl değerlendirilir?','Genel rejimde sorumluluğun kalkması gündeme gelebilir.','Nedensellik kesilmesi varsayımı esas alınır; özel rejimler ayrıca değerlendirilir.',['Hizmet kusuru kesin olarak vardır.','Bütün zararlar iki kat ödenir.','Bağın kesilmesi incelemeye hiçbir etkide bulunmaz.','Her kusur yalnız memurun terfisine etki eder.']],
+ ],
+});

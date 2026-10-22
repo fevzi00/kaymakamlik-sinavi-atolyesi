@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exam-platform.local/schemas/task_single_choice.schema.json",
+  "title": "Single Choice Task Schema",
+  "type": "object",
+  "properties": {
+    "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+    "stem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "explanation": { "type": "string" }
+        },
+        "required": ["key", "text"]
+      },
+      "minItems": 2
+    },
+    "correct": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["stem", "options", "correct"],
+  "additionalProperties": false
+}

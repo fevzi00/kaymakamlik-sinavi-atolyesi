@@ -1,0 +1,45 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.kotlin/
+tools/spikes/s4_drift_performance/test_performance.db
+pubspec_overrides.yaml
+*.g.dart.tmp
+
+# Node
+node_modules/
+dist/
+.pnpm-store/
+.local/
+# Separate Sites source repository; its identity is recorded in docs.
+/sites/kaymakam-privacy/
+tmp/pdfs/source-review-20261013/
+tmp/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Secrets (asla commit edilmez)
+.env
+.env.*
+!.env.example
+env/*.json
+!env/*.example.json
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+*.p8
+*.p12
+*.mobileprovision
+
+# OS
+.DS_Store
+Thumbs.db

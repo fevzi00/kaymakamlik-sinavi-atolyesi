@@ -1,0 +1,12 @@
+{
+  "name": "kaymakam-purchase-security-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "test:sql": "node --test *.integration.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.10"
+  }
+}

@@ -1,0 +1,17 @@
+name: learning_engine
+description: Learning Module Engine (iskelet). Modül tanımı, oturum, görev planlayıcı. Aşama 2'de doldurulur.
+publish_to: none
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  core:
+    path: ../core
+  question_engine:
+    path: ../question_engine
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: any

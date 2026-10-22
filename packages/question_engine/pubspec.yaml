@@ -1,0 +1,15 @@
+name: question_engine
+description: Bir görevin bir cevapla nasıl değerlendirileceğini tanımlar (saf, deterministik).
+publish_to: none
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  core:
+    path: ../core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: any

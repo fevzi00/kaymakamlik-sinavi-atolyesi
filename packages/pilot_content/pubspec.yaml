@@ -1,0 +1,12 @@
+name: pilot_content
+description: Shared unpublished editorial pilot assets.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.13.5
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  assets:
+    - assets/constitution.json

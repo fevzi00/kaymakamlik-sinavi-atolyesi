@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exam-platform.local/schemas/task_matching.schema.json",
+  "title": "Matching Task Schema",
+  "type": "object",
+  "properties": {
+    "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+    "prompt": {
+      "type": "string"
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "left": { "type": "string", "minLength": 1 },
+          "right": { "type": "string", "minLength": 1 }
+        },
+        "required": ["left", "right"]
+      },
+      "minItems": 2
+    },
+    "extra_rights": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": ["pairs"],
+  "additionalProperties": false
+}

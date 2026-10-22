@@ -1,0 +1,14 @@
+name: boundary_check
+description: Paket bağımlılık yönü ve sınav-bağımsızlık denetimi (CI).
+publish_to: none
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  yaml: ^3.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

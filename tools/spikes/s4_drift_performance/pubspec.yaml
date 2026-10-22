@@ -1,0 +1,16 @@
+name: s4_drift_performance
+description: Spike S4 - SQLite bulk insert performance for 5000 items.
+publish_to: 'none'
+version: 1.0.0
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  sqlite3: ^2.4.6
+  core:
+  content_model:
+
+dev_dependencies:
+  lints: ^6.0.0

@@ -1,0 +1,19 @@
+name: exam_engine
+description: "Sınav simülasyonu (iskelet): şablon, süre, puanlama, sonuç. Aşama 3'te doldurulur."
+publish_to: none
+
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  core:
+    path: ../core
+  learning_engine:
+    path: ../learning_engine
+  data_layer:
+    path: ../data_layer
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: any

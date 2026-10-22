@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exam-platform.local/schemas/task_true_false.schema.json",
+  "title": "True/False Task Schema",
+  "type": "object",
+  "properties": {
+    "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "is_true": {
+      "type": "boolean"
+    },
+    "why_false": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["statement", "is_true"],
+  "additionalProperties": false
+}

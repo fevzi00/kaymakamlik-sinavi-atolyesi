@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exam-platform.local/schemas/task_flashcard.schema.json",
+  "title": "Flashcard Task Schema",
+  "type": "object",
+  "properties": {
+    "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+    "front": {
+      "type": "string",
+      "minLength": 1
+    },
+    "back": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["front", "back"],
+  "additionalProperties": false
+}
