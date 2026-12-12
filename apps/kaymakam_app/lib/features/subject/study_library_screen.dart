@@ -57,10 +57,11 @@ class _StudyLibraryScreenState extends State<StudyLibraryScreen>
     final ticket = ++generation;
     final user = currentLearnerId();
     setState(() {
-      loading = true;
+      // A spinner-only refresh shrinks the list and clamps its scroll offset.
+      loading = items.isEmpty || owner != user;
       error = null;
       selected.clear();
-      items = [];
+      if (owner != user) items = [];
       owner = user;
     });
     try {

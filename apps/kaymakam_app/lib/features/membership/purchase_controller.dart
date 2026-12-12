@@ -44,7 +44,21 @@ class PurchaseReadinessException implements Exception {
 /// Display data must come from the store, including localized price and period.
 class StoreOffer {
   final String id, title, price, terms;
-  const StoreOffer(this.id, this.title, this.price, this.terms);
+  final String? originalPrice;
+  final String? discountPeriod;
+  const StoreOffer(
+    this.id,
+    this.title,
+    this.price,
+    this.terms, {
+    this.originalPrice,
+    this.discountPeriod,
+  });
+}
+
+/// The displayed price could not be confirmed before checkout.
+class PurchaseOfferChangedException implements Exception {
+  const PurchaseOfferChangedException();
 }
 
 /// Only a server-verifying adapter may produce these results in production.
@@ -81,7 +95,17 @@ class PurchaseRevokedException implements Exception {
 class CheckoutResult {
   final CheckoutStatus status;
   final VerifiedPurchase? purchase;
-  const CheckoutResult(this.status, [this.purchase]);
+  final bool awaitingStoreResponse;
+  const CheckoutResult(this.status, [this.purchase])
+    : awaitingStoreResponse = false;
+  const CheckoutResult.unconfirmed()
+    : status = CheckoutStatus.pending,
+      purchase = null,
+      awaitingStoreResponse = true;
+}
+
+class PurchasePendingException implements Exception {
+  const PurchasePendingException();
 }
 
 /// A future store adapter must verify receipts on the backend before returning
@@ -96,6 +120,10 @@ abstract interface class PurchaseGateway {
 
 abstract interface class PurchaseUpdateSource {
   Stream<CheckoutResult> get purchaseUpdates;
+}
+
+abstract interface class CheckoutResumeSource {
+  Future<void> resumeCheckout(String owner);
 }
 
 class UnavailablePurchaseGateway implements PurchaseGateway {
@@ -138,9 +166,9 @@ class PurchaseController extends ChangeNotifier {
             phase = PurchasePhase.ready;
             message = 'Satın alma doğrulandı.';
           } else if (result.status == CheckoutStatus.pending) {
+            _uncertainCheckout = result.awaitingStoreResponse;
             phase = PurchasePhase.pending;
-            message =
-                'Ödeme onayı bekleniyor. İşlemi tekrar başlatmana gerek yok.';
+            message = _pendingMessage;
           } else if (result.status == CheckoutStatus.canceled) {
             phase = PurchasePhase.ready;
             message = 'Satın alma iptal edildi.';
@@ -168,6 +196,19 @@ class PurchaseController extends ChangeNotifier {
   String? catalogMessage;
   String? message;
   bool _disposed = false;
+  bool _uncertainCheckout = false;
+  String get _pendingMessage => _uncertainCheckout
+      ? 'Google Play’den ödeme sonucu alınamadı. Satın alımları geri yükleyerek sonucu kontrol edebilirsin.'
+      : 'Ödeme onayı bekleniyor. İşlemi tekrar başlatmana gerek yok.';
+
+  Future<void> resumeCheckout() async {
+    if (_disposed || phase != PurchasePhase.purchasing) return;
+    final source = gateway;
+    if (source is CheckoutResumeSource) {
+      await (source as CheckoutResumeSource).resumeCheckout(owner);
+    }
+  }
+
   void restoreCachedAccess(VerifiedPurchase purchase) {
     if (_disposed ||
         verifiedPurchase != null ||
@@ -247,9 +288,9 @@ class PurchaseController extends ChangeNotifier {
       if (_disposed) return;
       switch (result.status) {
         case CheckoutStatus.pending:
+          _uncertainCheckout = result.awaitingStoreResponse;
           phase = PurchasePhase.pending;
-          message =
-              'Ödeme onayı bekleniyor. İşlemi tekrar başlatmana gerek yok.';
+          message = _pendingMessage;
         case CheckoutStatus.canceled:
           phase = PurchasePhase.ready;
           message = 'Satın alma iptal edildi.';
@@ -261,6 +302,12 @@ class PurchaseController extends ChangeNotifier {
           phase = PurchasePhase.ready;
           message = 'Satın alma doğrulandı.';
       }
+    } on PurchaseOfferChangedException {
+      if (_disposed) return;
+      phase = PurchasePhase.ready;
+      await load();
+      if (_disposed) return;
+      message = 'Gösterilen fiyat doğrulanamadı. Güncel fiyatı kontrol edip yeniden deneyebilirsin.';
     } catch (error) {
       if (_disposed) return;
       phase = PurchasePhase.error;
@@ -283,17 +330,25 @@ class PurchaseController extends ChangeNotifier {
       verifiedPurchase = valid
           ? restored.firstWhere((p) => p.validFor(owner, productIds, clock()))
           : null;
-      phase = wasPending && !valid
+      phase = wasPending && !valid && !_uncertainCheckout
           ? PurchasePhase.pending
           : PurchasePhase.ready;
       message = valid
           ? 'Satın alımların doğrulandı.'
-          : wasPending
+          : wasPending && !_uncertainCheckout
           ? 'Bekleyen ödemenin onayı henüz alınamadı.'
           : '$storeName hesabında etkin satın alma bulunamadı.';
+      if (valid || _uncertainCheckout) _uncertainCheckout = false;
     } catch (error) {
       if (_disposed) return;
       if (error is PurchaseRevokedException) verifiedPurchase = null;
+      if (error is PurchasePendingException) {
+        _uncertainCheckout = false;
+        phase = PurchasePhase.pending;
+        message = _pendingMessage;
+        _notify();
+        return;
+      }
       phase = wasPending ? PurchasePhase.pending : PurchasePhase.error;
       message = error is PurchaseReadinessException
           ? error.message

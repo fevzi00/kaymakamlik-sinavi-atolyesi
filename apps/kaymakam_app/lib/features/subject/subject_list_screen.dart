@@ -214,7 +214,7 @@ class _SubjectBrowserState extends State<_SubjectBrowser> {
                               isExpanded: true,
                               underline: const SizedBox.shrink(),
                               items: [
-                                for (final m in LearningMode.values)
+                                for (final m in kaymakamLearningModes)
                                   DropdownMenuItem(
                                     value: m,
                                     child: Text(m.title),

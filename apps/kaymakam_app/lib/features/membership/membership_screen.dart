@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'purchase_controller.dart';
 import 'membership_runtime.dart';
 import 'play_purchase_gateway.dart';
+import 'premium_space.dart';
 import '../../core/demo_catalog.dart';
 
 class MembershipScreen extends StatefulWidget {
@@ -118,341 +119,268 @@ class _MembershipScreenState extends State<MembershipScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Tam Erişim')),
-    body: ListenableBuilder(
-      listenable: controller,
-      builder: (context, _) => Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
+  Widget build(BuildContext context) => Theme(
+    data: premiumTheme(Theme.of(context)),
+    child: Builder(
+      builder: (context) => Scaffold(
+        appBar: AppBar(title: const Text('Tam Erişim')),
+        body: ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
+                children: [
+                  PremiumOfferCard(
+                    storePrice: controller.offers.firstOrNull?.price,
+                    originalStorePrice:
+                        controller.offers.firstOrNull?.originalPrice,
+                    discountPeriod:
+                        controller.offers.firstOrNull?.discountPeriod,
                   ),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: Text(
-                    'PREMIUM',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimaryContainer,
-                      letterSpacing: 2,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'Hedefine odaklan.\nSınırları kaldır.',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              const Text('Tek paket. Tek seferlik ödeme. Abonelik yok.'),
-              const SizedBox(height: 24),
-              const _AccessBenefit(
-                icon: Icons.layers_outlined,
-                title: 'Tüm konular, altı öğrenme modu',
-                subtitle: 'Ücretsiz seçkinin ötesindeki tüm sorular.',
-              ),
-              const _AccessBenefit(
-                icon: Icons.auto_awesome_mosaic_outlined,
-                title: 'Mozaik ve denemeler',
-                subtitle: 'Tüm derslerde atölyeler ve bölüm denemeleri.',
-              ),
-              const _AccessBenefit(
-                icon: Icons.block_outlined,
-                title: 'Reklamsız çalışma',
-                subtitle: 'Dikkatini yalnızca öğrenmeye ver.',
-              ),
-              const SizedBox(height: 16),
-              if (runtime?.reviewAccess.active == true)
-                _AccessPanel(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Mağaza inceleme erişimi etkin. Satın alma değildir.',
-                      ),
-                      TextButton(
-                        onPressed: () async {
-                          try {
-                            await runtime!.deactivateReviewAccess();
-                            if (mounted) setState(() {});
-                          } catch (_) {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Erişim kapatılamadı. Yeniden deneyin.',
-                                  ),
-                                ),
-                              );
-                            }
-                          }
-                        },
-                        child: const Text('İnceleme erişimini kapat'),
-                      ),
-                    ],
-                  ),
-                ),
-              if (runtime?.hasVerifiedTestPurchase == true)
-                _AccessPanel(
-                  child: Row(
-                    children: [
-                      const Icon(Icons.verified_outlined),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          runtime?.isAppleStore == true
-                              ? 'Test satın alımın doğrulandı\nApp Store satın alımı doğrulandı.'
-                              : runtime?.isLiveBilling == true
-                              ? 'Tam Erişim etkin\nGoogle Play satın alımı doğrulandı.'
-                              : 'Test satın alımın doğrulandı\nGoogle Play satın alımı doğrulandı.',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              if (!controller.configured) ...[
-                Card(
-                  child: Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Tam Erişim henüz satışta değil',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'Bu sürümde satış henüz açılmadı. Ücretsiz önizlemeyi kullanmaya devam edebilirsin. Satış açıldığında geçerli fiyat ${runtime?.storeName ?? 'Google Play'} satın alma ekranında gösterilecek.',
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-              if (controller.configured && controller.catalogMessage != null)
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Satın alma paketi yüklenemedi',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(controller.catalogMessage!),
-                        if (runtime?.testBillingAvailable == true) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            'Beklenen ${runtime?.storeName ?? 'Google Play'} ürün kimliği: $fullAccessProductId',
+                  const SizedBox(height: 16),
+                  if (runtime?.reviewAccess.active == true)
+                    _AccessPanel(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Mağaza inceleme erişimi etkin. Satın alma değildir.',
+                          ),
+                          TextButton(
+                            onPressed: () async {
+                              try {
+                                await runtime!.deactivateReviewAccess();
+                                if (mounted) setState(() {});
+                              } catch (_) {
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Erişim kapatılamadı. Yeniden deneyin.',
+                                      ),
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                            child: const Text('İnceleme erişimini kapat'),
                           ),
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                ),
-              for (final offer in controller.offers)
-                _AccessPanel(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Tam Erişim',
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        offer.price,
-                        style: Theme.of(context).textTheme.displaySmall
-                            ?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        offer.terms,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      if (runtime?.testBillingAvailable == true) ...[
-                        const SizedBox(height: 16),
-                        Text(
-                          runtime?.isAppleStore == true
-                              ? 'TestFlight satın almaları Apple sandbox ortamındadır.'
-                              : 'Lisans testi · Google Play ekranında test kartı görünmüyorsa işlemi iptal et.',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ],
-                      const SizedBox(height: 20),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed:
-                              controller.canBuy &&
-                                  runtime?.billingAvailable == true &&
-                                  runtime?.hasVerifiedTestPurchase != true
-                              ? () => startCheckout(offer.id)
-                              : null,
-                          child: Text(
-                            runtime?.hasVerifiedTestPurchase == true
-                                ? 'Tam Erişim doğrulandı'
-                                : runtime?.testBillingAvailable == true
-                                ? 'Test satın alımını başlat'
-                                : 'Satın al',
+                  if (runtime?.hasVerifiedTestPurchase == true)
+                    _AccessPanel(
+                      child: Row(
+                        children: [
+                          const Icon(Icons.verified_outlined),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              runtime?.isAppleStore == true
+                                  ? 'Test satın alımın doğrulandı\nApp Store satın alımı doğrulandı.'
+                                  : runtime?.isLiveBilling == true
+                                  ? 'Tam Erişim etkin\nGoogle Play satın alımı doğrulandı.'
+                                  : 'Test satın alımın doğrulandı\nGoogle Play satın alımı doğrulandı.',
+                            ),
                           ),
+                        ],
+                      ),
+                    ),
+                  if (!controller.configured) ...[
+                    Card(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Tam Erişim henüz satışta değil',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              'Bu sürümde satış henüz açılmadı. Ücretsiz önizlemeyi kullanmaya devam edebilirsin. Satış açıldığında geçerli fiyat ${runtime?.storeName ?? 'Google Play'} satın alma ekranında gösterilecek.',
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Ödeme ${runtime?.storeName ?? 'Google Play'} üzerinden yapılır.',
-                        style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                  if (controller.configured &&
+                      controller.catalogMessage != null)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Satın alma paketi yüklenemedi',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(controller.catalogMessage!),
+                            if (runtime?.testBillingAvailable == true) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                'Beklenen ${runtime?.storeName ?? 'Google Play'} ürün kimliği: $fullAccessProductId',
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
+                    ),
+                  for (final offer in controller.offers)
+                    _AccessPanel(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Tam Erişim',
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            offer.terms,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          if (runtime?.testBillingAvailable == true) ...[
+                            const SizedBox(height: 16),
+                            Text(
+                              runtime?.isAppleStore == true
+                                  ? 'TestFlight satın almaları Apple sandbox ortamındadır.'
+                                  : 'Lisans testi · Google Play ekranında test kartı görünmüyorsa işlemi iptal et.',
+                              style: TextStyle(fontWeight: FontWeight.w600),
+                            ),
+                          ],
+                          const SizedBox(height: 20),
+                          SizedBox(
+                            width: double.infinity,
+                            child: FilledButton(
+                              onPressed:
+                                  controller.canBuy &&
+                                      runtime?.billingAvailable == true &&
+                                      runtime?.hasVerifiedTestPurchase != true
+                                  ? () => startCheckout(offer.id)
+                                  : null,
+                              child: Text(
+                                runtime?.hasVerifiedTestPurchase == true
+                                    ? 'Tam Erişim doğrulandı'
+                                    : runtime?.testBillingAvailable == true
+                                    ? 'Test satın alımını başlat'
+                                    : 'Satın al',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            'Ödeme ${runtime?.storeName ?? 'Google Play'} üzerinden yapılır.',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (controller.busy)
+                    const Center(child: CircularProgressIndicator()),
+                  if (controller.message != null &&
+                      (_requestedStoreAction ||
+                          controller.phase == PurchasePhase.error ||
+                          controller.phase == PurchasePhase.pending))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(controller.message!),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: controller.canRestore
+                        ? () async {
+                            setState(() => _requestedStoreAction = true);
+                            await controller.restore();
+                          }
+                        : null,
+                    icon: const Icon(Icons.restore),
+                    label: const Text('Satın alımları geri yükle'),
+                  ),
+                  if (!controller.configured)
+                    const Text(
+                      'Geri yükleme, mağaza bağlantısı kullanıma açıldığında etkinleşir.',
+                    ),
+                  if (controller.configured &&
+                      (controller.offers.isEmpty ||
+                          controller.catalogMessage != null ||
+                          controller.phase == PurchasePhase.error))
+                    TextButton(
+                      onPressed: controller.busy ? null : controller.load,
+                      child: const Text('Paketleri yeniden yükle'),
+                    ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Uygulama hesabı gerekmez. Yeniden kurulumda satın aldığın ${runtime?.storeName ?? 'Google Play'} hesabıyla geri yükleyebilirsin. Çalışma geçmişin cihazında saklanır.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 24),
+                  const Divider(),
+                  if (runtime?.reviewAccess.configured == true &&
+                      runtime?.reviewAccess.active != true)
+                    TextButton(
+                      onPressed: openReviewAccess,
+                      child: const Text('İnceleme erişimi'),
+                    ),
+                  const ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text('Ücretsiz neler var?'),
+                    childrenPadding: EdgeInsets.only(bottom: 16),
+                    children: [
+                      Text(demoDescription),
+                      SizedBox(height: 12),
+                      Text(freeWorkshopDescription),
                     ],
                   ),
-                ),
-              if (controller.busy)
-                const Center(child: CircularProgressIndicator()),
-              if (controller.message != null &&
-                  (_requestedStoreAction ||
-                      controller.phase == PurchasePhase.error ||
-                      controller.phase == PurchasePhase.pending))
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: Semantics(
-                    liveRegion: true,
-                    child: Text(controller.message!),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: Text(
+                      'Bu sürümde ücretsiz kullanımda da reklam gösterilmiyor.',
+                      style: TextStyle(fontSize: 12),
+                    ),
                   ),
-                ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: controller.canRestore
-                    ? () async {
-                        setState(() => _requestedStoreAction = true);
-                        await controller.restore();
-                      }
-                    : null,
-                icon: const Icon(Icons.restore),
-                label: const Text('Satın alımları geri yükle'),
-              ),
-              if (!controller.configured)
-                const Text(
-                  'Geri yükleme, mağaza bağlantısı kullanıma açıldığında etkinleşir.',
-                ),
-              if (controller.configured &&
-                  (controller.offers.isEmpty ||
-                      controller.catalogMessage != null ||
-                      controller.phase == PurchasePhase.error))
-                TextButton(
-                  onPressed: controller.busy ? null : controller.load,
-                  child: const Text('Paketleri yeniden yükle'),
-                ),
-              const SizedBox(height: 12),
-              Text(
-                'Uygulama hesabı gerekmez. Yeniden kurulumda satın aldığın ${runtime?.storeName ?? 'Google Play'} hesabıyla geri yükleyebilirsin. Çalışma geçmişin cihazında saklanır.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 24),
-              const Divider(),
-              if (runtime?.reviewAccess.configured == true &&
-                  runtime?.reviewAccess.active != true)
-                TextButton(
-                  onPressed: openReviewAccess,
-                  child: const Text('İnceleme erişimi'),
-                ),
-              const ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text('Ücretsiz neler var?'),
-                childrenPadding: EdgeInsets.only(bottom: 16),
-                children: [
-                  Text(demoDescription),
-                  SizedBox(height: 12),
-                  Text(freeWorkshopDescription),
+                  if (runtime?.demoLimitsEnabled == true)
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: Text(
+                        runtime?.isLiveBilling == true
+                            ? 'Erişim bilgileri'
+                            : 'Test sürümü bilgileri',
+                      ),
+                      children: [
+                        Text(
+                          runtime?.isAppleStore == true
+                              ? 'Tam Erişim her uygulama açılışında internetle yeniden doğrulanır. İade doğrulandığında erişim kaldırılır. Yerel geçmişin ve yedeklerin silinmez.'
+                              : 'Doğrulanan Tam Erişim bu cihazda en fazla 24 saat çevrimdışı kullanılabilir. Süre dolduğunda veya telefon yeniden başlatıldığında internet gerekir. İade veya hesap değişikliği doğrulandığında erişim kaldırılır. Yerel geçmişin ve yedeklerin silinmez.',
+                        ),
+                        if (runtime?.testBillingAvailable == true)
+                          SwitchListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: const Text('Demoyu önizle · test'),
+                            subtitle: const Text(
+                              'Satın alımın korunur. Kapatınca doğrulanmış Tam Erişim durumuna dönersin.',
+                            ),
+                            value: runtime!.demoPreview,
+                            onChanged: runtime!.setDemoPreview,
+                          ),
+                      ],
+                    ),
                 ],
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 12),
-                child: Text(
-                  'Bu sürümde ücretsiz kullanımda da reklam gösterilmiyor.',
-                  style: TextStyle(fontSize: 12),
-                ),
-              ),
-              if (runtime?.demoLimitsEnabled == true)
-                ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  title: Text(
-                    runtime?.isLiveBilling == true
-                        ? 'Erişim bilgileri'
-                        : 'Test sürümü bilgileri',
-                  ),
-                  children: [
-                    Text(
-                      runtime?.isAppleStore == true
-                          ? 'Tam Erişim her uygulama açılışında internetle yeniden doğrulanır. İade doğrulandığında erişim kaldırılır. Yerel geçmişin ve yedeklerin silinmez.'
-                          : 'Doğrulanan Tam Erişim bu cihazda en fazla 24 saat çevrimdışı kullanılabilir. Süre dolduğunda veya telefon yeniden başlatıldığında internet gerekir. İade veya hesap değişikliği doğrulandığında erişim kaldırılır. Yerel geçmişin ve yedeklerin silinmez.',
-                    ),
-                    if (runtime?.testBillingAvailable == true)
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text('Demoyu önizle · test'),
-                        subtitle: const Text(
-                          'Satın alımın korunur. Kapatınca doğrulanmış Tam Erişim durumuna dönersin.',
-                        ),
-                        value: runtime!.demoPreview,
-                        onChanged: runtime!.setDemoPreview,
-                      ),
-                  ],
-                ),
-            ],
+            ),
           ),
         ),
       ),
-    ),
-  );
-}
-
-class _AccessBenefit extends StatelessWidget {
-  final IconData icon;
-  final String title, subtitle;
-  const _AccessBenefit({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 22, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: Theme.of(context).textTheme.titleSmall),
-              const SizedBox(height: 3),
-              Text(
-                subtitle,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     ),
   );
 }

@@ -61,6 +61,7 @@ void main() {
       for (final raw in [
         'invalid',
         jsonEncode({...original, 'owner': 'other'}),
+        jsonEncode({...original, 'format': 'spl-level-1-study-backup'}),
         jsonEncode({
           ...original,
           'events': [

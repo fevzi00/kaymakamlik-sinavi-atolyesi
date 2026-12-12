@@ -3,6 +3,7 @@ import 'dart:async';
 import '../settings/official_sources_screen.dart';
 
 import 'package:core/core.dart';
+import 'package:study_ui/study_ui.dart' show MockQuestionSheet;
 import 'package:data_layer/data_layer.dart';
 import 'package:exam_engine/exam_engine.dart';
 import 'package:flutter/material.dart';
@@ -14,17 +15,31 @@ import 'package:learning_engine/learning_engine.dart';
 import '../../core/learner_identity.dart';
 import 'mock_builder.dart';
 import 'mock_store.dart';
+import 'prepared_mocks.dart';
 import '../membership/study_access.dart';
 
 class MockExamScreen extends StatefulWidget {
   final ExamDatabase db;
   final MockBlueprint blueprint;
-  const MockExamScreen({super.key, required this.db, required this.blueprint});
+  final int? preparedExamNumber;
+  const MockExamScreen({
+    super.key,
+    required this.db,
+    required this.blueprint,
+    this.preparedExamNumber,
+  });
   @override
   State<MockExamScreen> createState() => _MockExamScreenState();
 }
 
 class _MockExamScreenState extends State<MockExamScreen> {
+  MockBlueprint get blueprint => widget.preparedExamNumber == null
+      ? widget.blueprint
+      : preparedMockBlueprint(widget.preparedExamNumber!);
+  bool get canAccess =>
+      hasFullStudyAccess(context) ||
+      (widget.preparedExamNumber != null &&
+          isFreePreparedMock(widget.preparedExamNumber!));
   List<SessionTask>? tasks;
   List<int?> answers = [];
   final flags = <int>{};
@@ -43,11 +58,13 @@ class _MockExamScreenState extends State<MockExamScreen> {
   }
 
   Future<void> load() async {
-    if (loading || !hasFullStudyAccess(context)) return;
+    if (loading || !canAccess) return;
     loading = true;
     setState(() => error = null);
     try {
-      final loaded = await buildMock(widget.db, widget.blueprint);
+      final loaded = widget.preparedExamNumber == null
+          ? await buildMock(widget.db, blueprint)
+          : await buildPreparedMock(widget.db, widget.preparedExamNumber!);
       if (!mounted) return;
       setState(() {
         tasks = loaded;
@@ -71,10 +88,7 @@ class _MockExamScreenState extends State<MockExamScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (tasks == null &&
-        error == null &&
-        !loading &&
-        hasFullStudyAccess(context)) {
+    if (tasks == null && error == null && !loading && canAccess) {
       unawaited(load());
     }
   }
@@ -114,8 +128,8 @@ class _MockExamScreenState extends State<MockExamScreen> {
     final score = gradeMock(tasks!, answers);
     try {
       await MockStore(widget.db, owner).save(id, {
-        'title': widget.blueprint.title,
-        'blueprint': widget.blueprint.id,
+        'title': blueprint.title,
+        'blueprint': blueprint.id,
         'date': DateTime.now().toIso8601String(),
         'total': tasks!.length,
         'correct': score.correct,
@@ -173,8 +187,17 @@ class _MockExamScreenState extends State<MockExamScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (!hasFullStudyAccess(context, listen: true)) {
-      return LockedStudyScreen(feature: 'Bölüm denemeleri', onRetry: load);
+    final full = hasFullStudyAccess(context, listen: true);
+    final free =
+        widget.preparedExamNumber != null &&
+        isFreePreparedMock(widget.preparedExamNumber!);
+    if (!full && !free) {
+      return LockedStudyScreen(
+        feature: widget.preparedExamNumber == null
+            ? 'Bölüm denemeleri'
+            : blueprint.title,
+        onRetry: load,
+      );
     }
     final entry = tasks?[index];
     final question = entry?.task as TaskSingleChoice?;
@@ -186,7 +209,7 @@ class _MockExamScreenState extends State<MockExamScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.blueprint.title),
+          title: Text(blueprint.title),
           actions: [
             OfficialSourcesButton(
               task: tasks == null || tasks!.isEmpty ? null : tasks![index],
@@ -211,172 +234,54 @@ class _MockExamScreenState extends State<MockExamScreen> {
               )
             : question == null
             ? const Center(child: CircularProgressIndicator())
-            : Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 720),
-                  child: ListView(
-                    padding: const EdgeInsets.all(20),
-                    children: [
-                      if (finished)
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Deneme tamamlandı',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall,
-                                ),
-                                Text(
-                                  '${score!.correct} doğru · ${score.wrong} yanlış · ${score.blank} boş',
-                                ),
-                                Text(
-                                  'Başarı: %${(100 * score.correct / tasks!.length).round()} · ${watch.elapsed.inMinutes} dk ${watch.elapsed.inSeconds % 60} sn',
-                                ),
-                                const Text(
-                                  'Sonucun deneme geçmişine kaydedildi. Aşağıda cevaplarını inceleyebilirsin.',
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      if (!finished)
-                        Text(
-                          '${studyPercentage(answers.where((a) => a != null).length / tasks!.length)} tamamlandı · ${watch.elapsed.inMinutes} dk ${watch.elapsed.inSeconds % 60} sn',
-                        ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          for (var i = 0; i < tasks!.length; i++)
-                            ChoiceChip(
-                              label: Text(
-                                '${i + 1}${flags.contains(i) ? ' ⚑' : ''}${answers[i] != null ? ' •' : ''}',
+            : MockQuestionSheet(
+                compactNavigation: widget.preparedExamNumber != null,
+                tasks: tasks!,
+                answers: answers,
+                flags: flags,
+                index: index,
+                finished: finished,
+                saving: saving,
+                onIndex: (value) => setState(() => index = value),
+                onAnswer: (value) => setState(() => answers[index] = value),
+                onFlag: () => setState(() {
+                  if (!flags.add(index)) flags.remove(index);
+                }),
+                onFinish: finish,
+                header: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (finished)
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Deneme tamamlandı',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall,
                               ),
-                              selected: index == i,
-                              onSelected: saving
-                                  ? null
-                                  : (_) => setState(() => index = i),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        'Soru ${index + 1}',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        question.prompt,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 16),
-                      for (var i = 0; i < question.options.length; i++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              alignment: Alignment.centerLeft,
-                              backgroundColor: answers[index] == i
-                                  ? Theme.of(context)
-                                        .colorScheme
-                                        .primaryContainer
-                                  : null,
-                              padding: const EdgeInsets.all(16),
-                            ),
-                            onPressed: finished || saving
-                                ? null
-                                : () => setState(() => answers[index] = i),
-                            child: Text(
-                              '${String.fromCharCode(65 + i)}) ${question.options[i]}',
-                            ),
-                          ),
-                        ),
-                      if (!finished)
-                        Wrap(
-                          spacing: 12,
-                          children: [
-                            TextButton(
-                              onPressed: saving
-                                  ? null
-                                  : () => setState(() => answers[index] = null),
-                              child: const Text('Cevabı temizle'),
-                            ),
-                            TextButton(
-                              onPressed: saving
-                                  ? null
-                                  : () => setState(() {
-                                      if (!flags.add(index)) {
-                                        flags.remove(index);
-                                      }
-                                    }),
-                              child: Text(
-                                flags.contains(index)
-                                    ? 'İşareti kaldır'
-                                    : 'Sonra bakmak için işaretle',
+                              Text(
+                                '${score!.correct} doğru · ${score.wrong} yanlış · ${score.blank} boş',
                               ),
-                            ),
-                          ],
-                        ),
-                      if (finished)
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  answers[index] == null
-                                      ? 'Boş bıraktın'
-                                      : 'Senin cevabın: ${String.fromCharCode(65 + answers[index]!)}',
-                                ),
-                                Text(
-                                  'Doğru cevap: ${String.fromCharCode(65 + question.correct_index)}',
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  entry!.explanation ??
-                                      'Bu soru için açıklama bulunmuyor.',
-                                ),
-                              ],
-                            ),
+                              Text(
+                                'Başarı: %${(100 * score.correct / tasks!.length).round()} · ${watch.elapsed.inMinutes} dk ${watch.elapsed.inSeconds % 60} sn',
+                              ),
+                              const Text(
+                                'Sonucun deneme geçmişine kaydedildi. Aşağıda cevaplarını inceleyebilirsin.',
+                              ),
+                            ],
                           ),
                         ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: index > 0 && !saving
-                                  ? () => setState(() => index--)
-                                  : null,
-                              child: const Text('Önceki'),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: FilledButton(
-                              onPressed: index < tasks!.length - 1 && !saving
-                                  ? () => setState(() => index++)
-                                  : null,
-                              child: const Text('Sonraki'),
-                            ),
-                          ),
-                        ],
                       ),
-                      const SizedBox(height: 20),
-                      if (!finished)
-                        FilledButton(
-                          onPressed: saving ? null : finish,
-                          child: Text(
-                            saving ? 'Kaydediliyor…' : 'Denemeyi bitir',
-                          ),
-                        ),
-                    ],
-                  ),
+                    if (!finished)
+                      Text(
+                        '${studyPercentage(answers.where((a) => a != null).length / tasks!.length)} tamamlandı · ${watch.elapsed.inMinutes} dk ${watch.elapsed.inSeconds % 60} sn',
+                      ),
+                  ],
                 ),
               ),
       ),

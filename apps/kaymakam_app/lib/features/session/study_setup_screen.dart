@@ -126,7 +126,7 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
               onPressed: refreshAvailability,
               child: Text('$error Yeniden dene'),
             ),
-          for (final entry in LearningMode.values)
+          for (final entry in kaymakamLearningModes)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(

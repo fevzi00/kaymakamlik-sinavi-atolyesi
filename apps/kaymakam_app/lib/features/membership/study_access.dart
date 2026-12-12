@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 
 import '../../core/demo_catalog.dart';
 import 'membership_runtime.dart';
-import 'membership_screen.dart';
+import 'premium_welcome.dart';
 
 bool hasFullStudyAccess(BuildContext context, {bool listen = false}) {
   final scope = listen
@@ -57,56 +57,7 @@ Future<bool> requireFullStudyAccess(
   String feature,
 ) async {
   if (hasFullStudyAccess(context)) return true;
-  final open = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (dialog) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Align(alignment: Alignment.centerLeft, child: PremiumBadge()),
-            const SizedBox(height: 16),
-            Text(
-              '$feature kilidini aç',
-              style: Theme.of(dialog).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Tam Erişim ile tüm konular, altı öğrenme modu, Mozaik Atölye ve denemeler senin. Tek seferlik satın alma; abonelik ve uygulama hesabı gerekmez.',
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Reklamsız çalışma',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Bu test sürümünde reklam gösterilmiyor.',
-              style: Theme.of(dialog).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialog, true),
-              child: const Text('Premium’u incele'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(dialog, false),
-              child: const Text('Ücretsiz devam et'),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-  if (!context.mounted || open != true) return false;
-  await Navigator.push(
-    context,
-    MaterialPageRoute(builder: (_) => const MembershipScreen()),
-  );
+  await showPremiumOffer(context);
   return context.mounted && hasFullStudyAccess(context);
 }
 
@@ -115,28 +66,43 @@ class PremiumBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
+    return Semantics(
+      button: true,
+      label: 'Premium erişimini incele',
+      child: InkWell(
+        onTap: () => requireFullStudyAccess(context, 'Bu içerik'),
         borderRadius: BorderRadius.circular(7),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.lock_outline_rounded,
-            size: 13,
-            color: theme.colorScheme.onPrimaryContainer,
-          ),
-          const SizedBox(width: 5),
-          Text(
-            'Premium',
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.onPrimaryContainer,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.lock_outline_rounded,
+                    size: 13,
+                    color: theme.colorScheme.onPrimaryContainer,
+                  ),
+                  const SizedBox(width: 5),
+                  Text(
+                    'Premium',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }

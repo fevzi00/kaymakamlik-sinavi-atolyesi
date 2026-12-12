@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
-import 'package:http/http.dart' as http;
 
 import '../../core/backend_configuration.dart';
-
 import 'purchase_controller.dart';
 
 const playPackageName = 'com.serenaedtech.kaymakam';
@@ -31,9 +31,13 @@ abstract interface class PlayStoreClient {
 /// No consume operation: Tam Erişim is a permanent, non-consumable purchase.
 class FlutterPlayStoreClient implements PlayStoreClient {
   FlutterPlayStoreClient(this.store);
+
+  static const _offersChannel = MethodChannel('$playPackageName/play_offers');
   final InAppPurchase store;
+
   @override
   Stream<List<PurchaseDetails>> get purchases => store.purchaseStream;
+
   @override
   Future<List<ProductDetails>> products() async {
     if (!await store.isAvailable()) {
@@ -45,13 +49,84 @@ class FlutterPlayStoreClient implements PlayStoreClient {
     if (response.error != null) {
       throw const PurchaseCatalogException(PurchaseCatalogIssue.queryFailed);
     }
-    return response.productDetails;
+    return [
+      for (final product in response.productDetails)
+        if (product.id == fullAccessProductId)
+          await _yearEndDiscount(product) ?? product
+        else
+          product,
+    ];
+  }
+
+  Future<_DiscountedPlayProduct?> _yearEndDiscount(ProductDetails base) async {
+    final Map<String, Object?>? offer;
+    try {
+      offer = await _offersChannel
+          .invokeMapMethod<String, Object?>('getOneTimeDiscount', {
+            'productId': base.id,
+          })
+          .timeout(const Duration(seconds: 5));
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    } on TimeoutException {
+      return null;
+    }
+    if (offer == null) return null;
+    final token = offer['offerToken'];
+    final price = offer['formattedPrice'];
+    final micros = offer['priceMicros'];
+    final currency = offer['currencyCode'];
+    if (token is! String ||
+        token.trim().isEmpty ||
+        price is! String ||
+        price.trim().isEmpty ||
+        micros is! int ||
+        micros <= 0 ||
+        micros >= (base.rawPrice * 1000000).round() ||
+        currency != base.currencyCode) {
+      return null;
+    }
+    return _DiscountedPlayProduct(
+      base,
+      token,
+      price,
+      micros,
+      _discountPeriod(offer['startTimeMillis'], offer['endTimeMillis']),
+    );
   }
 
   @override
-  Future<bool> buy(ProductDetails product) => store.buyNonConsumable(
-    purchaseParam: GooglePlayPurchaseParam(productDetails: product),
-  );
+  Future<bool> buy(ProductDetails product) async {
+    final ProductDetails? refreshed;
+    try {
+      final current = await products().timeout(const Duration(seconds: 20));
+      refreshed = current.where((entry) => entry.id == product.id).firstOrNull;
+    } catch (_) {
+      throw const PurchaseOfferChangedException();
+    }
+    if (refreshed == null ||
+        (refreshed is _DiscountedPlayProduct) !=
+            (product is _DiscountedPlayProduct) ||
+        refreshed.rawPrice != product.rawPrice ||
+        refreshed.currencyCode != product.currencyCode ||
+        refreshed.price != product.price) {
+      throw const PurchaseOfferChangedException();
+    }
+    final discount = refreshed is _DiscountedPlayProduct ? refreshed : null;
+    final launched = await store.buyNonConsumable(
+      purchaseParam: GooglePlayPurchaseParam(
+        productDetails: discount?.base ?? refreshed,
+        offerToken: discount?.offerToken,
+      ),
+    );
+    if (!launched && discount != null) {
+      throw const PurchaseOfferChangedException();
+    }
+    return launched;
+  }
+
   @override
   Future<List<PurchaseDetails>> owned() async {
     final response = await store
@@ -60,6 +135,46 @@ class FlutterPlayStoreClient implements PlayStoreClient {
     if (response.error != null) throw StateError('Restore unavailable');
     return response.pastPurchases;
   }
+}
+
+class _DiscountedPlayProduct extends ProductDetails {
+  _DiscountedPlayProduct(
+    this.base,
+    this.offerToken,
+    String formattedPrice,
+    int priceMicros,
+    this.discountPeriod,
+  ) : super(
+        id: base.id,
+        title: base.title,
+        description: base.description,
+        price: formattedPrice,
+        rawPrice: priceMicros / 1000000,
+        currencyCode: base.currencyCode,
+        currencySymbol: base.currencySymbol,
+      );
+
+  final ProductDetails base;
+  final String offerToken;
+  final String? discountPeriod;
+}
+
+String? _discountPeriod(Object? startsAt, Object? endsAt) {
+  if (startsAt is! int || endsAt is! int || startsAt >= endsAt) return null;
+  const turkeyOffset = Duration(hours: 3);
+  final firstDay = DateTime.fromMillisecondsSinceEpoch(
+    startsAt,
+    isUtc: true,
+  ).add(turkeyOffset);
+  // Play's end time is exclusive. Midnight on January 1 ends December 31.
+  final lastDay = DateTime.fromMillisecondsSinceEpoch(
+    endsAt - 1,
+    isUtc: true,
+  ).add(turkeyOffset);
+  String format(DateTime day) =>
+      '${day.day.toString().padLeft(2, '0')}.'
+      '${day.month.toString().padLeft(2, '0')}.${day.year}';
+  return '${format(firstDay)} – ${format(lastDay)}';
 }
 
 abstract interface class PlayReceiptVerifier {
@@ -200,19 +315,22 @@ CheckoutResult parsePlayVerification(
 /// Account-free adapter. Test builds can bind it to the app-scoped runtime.
 /// Production construction stays disabled until revocation/access gates
 /// and real-device license tests are ready. Server is also test-only.
-class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
+class PlayPurchaseGateway
+    implements PurchaseGateway, PurchaseUpdateSource, CheckoutResumeSource {
   PlayPurchaseGateway({
     required this.store,
     required this.verifier,
     this.currentOwner = currentStoreOwner,
     this.enabled = false,
     this.checkoutTimeout = const Duration(minutes: 2),
+    this.checkoutReturnDelay = const Duration(milliseconds: 600),
   });
   final PlayStoreClient store;
   final PlayReceiptVerifier verifier;
   final String? Function() currentOwner;
   final bool enabled;
   final Duration checkoutTimeout;
+  final Duration checkoutReturnDelay;
   final _updates = StreamController<CheckoutResult>.broadcast();
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   Future<void> _queue = Future.value();
@@ -222,6 +340,47 @@ class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
   bool _disposed = false;
   bool _waiting = false;
   bool _restoring = false;
+  bool _checkoutLaunched = false;
+  Future<void>? _returnRecovery;
+
+  @override
+  Future<void> resumeCheckout(String owner) =>
+      _returnRecovery ??= _recoverCheckout(owner)
+          .whenComplete(() => _returnRecovery = null);
+
+  Future<void> _recoverCheckout(String owner) async {
+    final checkout = _checkout;
+    bool waiting() =>
+        !_disposed &&
+        checkout != null &&
+        identical(_checkout, checkout) &&
+        !checkout.isCompleted;
+    if (!waiting() || !_checkoutLaunched) return;
+    // Give a native cancellation/purchase event a chance to arrive first.
+    await Future<void>.delayed(checkoutReturnDelay);
+    if (!waiting()) return;
+    try {
+      _check(owner);
+      final items = await store.owned().timeout(const Duration(seconds: 20));
+      if (!waiting()) return;
+      if (_verifying.isNotEmpty) {
+        await Future.wait(_verifying.values.toList());
+        return;
+      }
+      for (final item in items.where(
+        (p) => p.productID == fullAccessProductId,
+      )) {
+        final result = await _process(item, owner);
+        if (waiting()) _emit(result);
+        return;
+      }
+      // An empty response is not proof of cancellation or payment success.
+      // Stop the busy UI, keep duplicate checkout blocked, and allow restore.
+      if (waiting()) _emit(const CheckoutResult.unconfirmed());
+    } catch (_) {
+      if (waiting()) _emit(const CheckoutResult.unconfirmed());
+    }
+  }
 
   @override
   bool get configured =>
@@ -338,6 +497,10 @@ class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
             p.title,
             p.price,
             'Tek seferlik satın alma · Abonelik değildir',
+            originalPrice: p is _DiscountedPlayProduct ? p.base.price : null,
+            discountPeriod: p is _DiscountedPlayProduct
+                ? p.discountPeriod
+                : null,
           ),
         )
         .toList();
@@ -357,21 +520,29 @@ class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
       throw StateError('Purchase not ready');
     }
     _listen();
-    _checkout = Completer<CheckoutResult>();
+    final checkout = _checkout = Completer<CheckoutResult>();
+    _checkoutLaunched = false;
     // Attach timeout/error handling before opening the native purchase screen.
     final resultFuture = _checkout!.future.timeout(
       checkoutTimeout,
-      onTimeout: () => const CheckoutResult(CheckoutStatus.pending),
+      onTimeout: () => const CheckoutResult.unconfirmed(),
     );
     _waiting = true;
     unawaited(() async {
       try {
         final launched = await store.buy(product);
+        if (_disposed || !identical(_checkout, checkout)) return;
+        _checkoutLaunched = launched;
         if (!launched && !_disposed && _checkout?.isCompleted == false) {
           _emit(const CheckoutResult(CheckoutStatus.canceled));
         }
+      } on PurchaseOfferChangedException catch (error) {
+        if (identical(_checkout, checkout) && !checkout.isCompleted) {
+          _waiting = false;
+          checkout.completeError(error);
+        }
       } catch (_) {
-        _fail();
+        if (identical(_checkout, checkout)) _fail();
       }
     }());
     try {
@@ -380,6 +551,7 @@ class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
       return result;
     } finally {
       _checkout = null;
+      _checkoutLaunched = false;
     }
   }
 
@@ -397,6 +569,7 @@ class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
       final items = await store.owned().timeout(const Duration(seconds: 20));
       _check(owner);
       final verified = <VerifiedPurchase>[];
+      var pending = false;
       final matching = items
           .where((p) => p.productID == fullAccessProductId)
           .toList();
@@ -406,8 +579,10 @@ class PlayPurchaseGateway implements PurchaseGateway, PurchaseUpdateSource {
         if (result.status == CheckoutStatus.verified) {
           verified.add(result.purchase!);
         }
+        if (result.status == CheckoutStatus.pending) pending = true;
         _emit(result);
       }
+      if (pending && verified.isEmpty) throw const PurchasePendingException();
       return verified;
     } finally {
       _restoring = false;

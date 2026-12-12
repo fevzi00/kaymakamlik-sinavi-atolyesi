@@ -138,7 +138,7 @@ Future<void> chooseStudy(
                   throw StateError('Account changed');
                 }
                 return {
-                  for (final mode in LearningMode.values)
+                  for (final mode in kaymakamLearningModes)
                     mode: tasks
                         .where(
                           (t) =>

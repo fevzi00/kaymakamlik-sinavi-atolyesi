@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
+import 'content_exam.dart';
+
 part 'database.g.dart';
 
 @DataClassName('ContentObject')
@@ -54,8 +56,13 @@ class UserItemStates extends Table {
 
 @DriftDatabase(tables: [ContentObjects, OutboxEvents, UserItemStates])
 class ExamDatabase extends _$ExamDatabase {
-  ExamDatabase() : super(_openConnection());
-  ExamDatabase.forTesting(QueryExecutor executor) : super(executor);
+  final ContentExam exam;
+  ExamDatabase({this.exam = ContentExam.kaymakam})
+    : super(_openConnection(exam));
+  ExamDatabase.forTesting(
+    QueryExecutor executor, {
+    this.exam = ContentExam.kaymakam,
+  }) : super(executor);
 
   @override
   int get schemaVersion => 4;
@@ -92,10 +99,10 @@ class ExamDatabase extends _$ExamDatabase {
   );
 }
 
-LazyDatabase _openConnection() {
+LazyDatabase _openConnection(ContentExam exam) {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'exam_platform_drift.sqlite'));
+    final file = File(p.join(dbFolder.path, exam.databaseFileName));
     return NativeDatabase.createInBackground(file);
   });
 }

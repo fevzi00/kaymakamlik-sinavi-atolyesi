@@ -12,6 +12,7 @@ import 'core/app_startup.dart';
 
 import 'theme/app_theme.dart';
 import 'features/membership/membership_runtime.dart';
+import 'features/membership/premium_welcome.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,7 +58,6 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    membership.refresh();
     appearance.load().catchError((Object error) {
       debugPrint('Theme preference unavailable: $error');
     });
@@ -90,12 +90,14 @@ class _MyAppState extends State<MyApp> {
           MediaQuery.maybeOf(context)?.disableAnimations == true
           ? Duration.zero
           : const Duration(milliseconds: 200),
-      home: AppShell(
-        key: shellKey,
-        db: widget.db,
-        syncService: widget.syncService,
-        appearance: appearance,
-        contentNotice: widget.contentNotice,
+      home: PremiumWelcome(
+        child: AppShell(
+          key: shellKey,
+          db: widget.db,
+          syncService: widget.syncService,
+          appearance: appearance,
+          contentNotice: widget.contentNotice,
+        ),
       ),
     ),
   );

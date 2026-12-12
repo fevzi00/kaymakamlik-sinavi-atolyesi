@@ -13,6 +13,12 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         PurchaseCache(this).attach(MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kaymakam/purchase_cache"))
+        PlayDiscountLookup(applicationContext).attach(
+            MethodChannel(
+                flutterEngine.dartExecutor.binaryMessenger,
+                "com.serenaedtech.kaymakam/play_offers",
+            ),
+        )
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kaymakam/app_info")
             .setMethodCallHandler { call, result ->
                 if (call.method != "read") {

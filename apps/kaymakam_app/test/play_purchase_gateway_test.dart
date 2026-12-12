@@ -2,12 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:kaymakam_app/core/backend_configuration.dart';
 import 'package:kaymakam_app/features/membership/membership_runtime.dart';
+import 'package:kaymakam_app/features/membership/membership_screen.dart';
 import 'package:kaymakam_app/features/membership/play_purchase_gateway.dart';
 import 'package:kaymakam_app/features/membership/purchase_controller.dart';
 
@@ -48,6 +52,7 @@ class FakeStore implements PlayStoreClient {
   final events = StreamController<List<PurchaseDetails>>.broadcast();
   int buys = 0, restores = 0, queries = 0;
   bool launched = true;
+  bool ownedFails = false;
   List<PurchaseDetails> ownedItems = [];
   @override
   Stream<List<PurchaseDetails>> get purchases => events.stream;
@@ -83,8 +88,47 @@ class FakeStore implements PlayStoreClient {
   @override
   Future<List<PurchaseDetails>> owned() async {
     restores++;
+    if (ownedFails) throw StateError('store unavailable');
     return ownedItems;
   }
+}
+
+class FakeInAppPurchase implements InAppPurchase {
+  final events = StreamController<List<PurchaseDetails>>.broadcast();
+  final checkoutParams = <GooglePlayPurchaseParam>[];
+
+  @override
+  Stream<List<PurchaseDetails>> get purchaseStream => events.stream;
+
+  @override
+  Future<bool> isAvailable() async => true;
+
+  @override
+  Future<ProductDetailsResponse> queryProductDetails(
+    Set<String> identifiers,
+  ) async => ProductDetailsResponse(
+    productDetails: [
+      ProductDetails(
+        id: fullAccessProductId,
+        title: 'Tam Erişim',
+        description: 'Tek seferlik satın alma',
+        price: '₺499,00',
+        rawPrice: 499,
+        currencyCode: 'TRY',
+      ),
+    ],
+    notFoundIDs: const [],
+  );
+
+  @override
+  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) async {
+    checkoutParams.add(purchaseParam as GooglePlayPurchaseParam);
+    events.add([receipt(PurchaseStatus.canceled)]);
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class FakeVerifier implements PlayReceiptVerifier {
@@ -107,6 +151,7 @@ class FakeVerifier implements PlayReceiptVerifier {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late FakeStore store;
   late FakeVerifier verifier;
   late PlayPurchaseGateway gateway;
@@ -121,12 +166,101 @@ void main() {
       currentOwner: () => storeContext,
       enabled: true,
       checkoutTimeout: const Duration(milliseconds: 80),
+      checkoutReturnDelay: Duration.zero,
     );
   });
   tearDown(() async {
     await gateway.dispose();
     await store.events.close();
   });
+
+  for (final expiresBeforeCheckout in [false, true]) {
+    test(
+      expiresBeforeCheckout
+          ? 'expired discount refreshes the price without opening checkout'
+          : 'discounted price launches checkout with its current offer token',
+      () async {
+        const channel = MethodChannel('$playPackageName/play_offers');
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        var eligible = true;
+        var token = 'initial-offer';
+        messenger.setMockMethodCallHandler(channel, (call) async {
+          expect(call.method, 'getOneTimeDiscount');
+          expect(call.arguments, {'productId': fullAccessProductId});
+          return eligible
+              ? {
+                  'offerToken': token,
+                  'formattedPrice': '₺199,00',
+                  'priceMicros': 199000000,
+                  'currencyCode': 'TRY',
+                  'startTimeMillis': DateTime.utc(
+                    2026,
+                    12,
+                    9,
+                    6,
+                  ).millisecondsSinceEpoch,
+                  'endTimeMillis': DateTime.utc(
+                    2026,
+                    12,
+                    31,
+                    21,
+                  ).millisecondsSinceEpoch,
+                }
+              : null;
+        });
+        final platform = FakeInAppPurchase();
+        final adapter = PlayPurchaseGateway(
+          store: FlutterPlayStoreClient(platform),
+          verifier: verifier,
+          enabled: true,
+          checkoutTimeout: const Duration(seconds: 1),
+        );
+        final controller = PurchaseController(
+          gateway: adapter,
+          owner: owner,
+          productIds: {fullAccessProductId},
+        );
+        addTearDown(() async {
+          controller.dispose();
+          await adapter.dispose();
+          await platform.events.close();
+          messenger.setMockMethodCallHandler(channel, null);
+        });
+
+        await controller.load();
+        expect(controller.offers.single.price, '₺199,00');
+        expect(controller.offers.single.originalPrice, '₺499,00');
+        expect(
+          controller.offers.single.discountPeriod,
+          '09.12.2026 – 31.12.2026',
+        );
+
+        eligible = !expiresBeforeCheckout;
+        token = 'current-offer';
+        await controller.buy(fullAccessProductId);
+        if (expiresBeforeCheckout) {
+          expect(platform.checkoutParams, isEmpty);
+          expect(controller.offers.single.price, '₺499,00');
+          expect(controller.offers.single.originalPrice, isNull);
+          expect(controller.canBuy, isTrue);
+          await controller.buy(fullAccessProductId);
+          expect(platform.checkoutParams.single.offerToken, isNull);
+
+          eligible = true;
+          await controller.buy(fullAccessProductId);
+          expect(platform.checkoutParams, hasLength(1));
+          expect(controller.offers.single.price, '₺199,00');
+        } else {
+          expect(platform.checkoutParams.single.offerToken, 'current-offer');
+          expect(
+            platform.checkoutParams.single.productDetails.id,
+            fullAccessProductId,
+          );
+        }
+      },
+    );
+  }
 
   test(
     'store context does not need an application account or local user ID',
@@ -281,6 +415,151 @@ void main() {
       await expectation;
     },
   );
+  test(
+    'return without a store event stops busy state and permits safe restore',
+    () async {
+      final controller = PurchaseController(
+        gateway: gateway,
+        owner: owner,
+        productIds: {fullAccessProductId},
+      );
+      addTearDown(controller.dispose);
+      await controller.load();
+      final buying = controller.buy(fullAccessProductId);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      await controller.resumeCheckout();
+      await buying;
+      expect(controller.busy, isFalse);
+      expect(controller.phase, PurchasePhase.pending);
+      expect(controller.verifiedPurchase, isNull);
+      expect(controller.canBuy, isFalse);
+      expect(controller.canRestore, isTrue);
+      await controller.restore();
+      expect(controller.phase, PurchasePhase.ready);
+      expect(controller.canBuy, isTrue);
+    },
+  );
+
+  test(
+    'return reconciles an owned purchase only after server verification',
+    () async {
+      await gateway.offers();
+      final buying = gateway.buy(fullAccessProductId, owner);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      store.ownedItems = [receipt(PurchaseStatus.restored)];
+      await gateway.resumeCheckout(owner);
+      expect((await buying).status, CheckoutStatus.verified);
+      expect(verifier.calls, 1);
+    },
+  );
+
+  test(
+    'failed store query on return is unconfirmed and never grants access',
+    () async {
+      await gateway.offers();
+      final buying = gateway.buy(fullAccessProductId, owner);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      store.ownedFails = true;
+      await gateway.resumeCheckout(owner);
+      final result = await buying;
+      expect(result.awaitingStoreResponse, isTrue);
+      expect(result.purchase, isNull);
+      await expectLater(
+        gateway.buy(fullAccessProductId, owner),
+        throwsStateError,
+      );
+    },
+  );
+
+  test(
+    'late verified event still delivers after an unconfirmed return',
+    () async {
+      final controller = PurchaseController(
+        gateway: gateway,
+        owner: owner,
+        productIds: {fullAccessProductId},
+      );
+      addTearDown(controller.dispose);
+      await controller.load();
+      final buying = controller.buy(fullAccessProductId);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      await controller.resumeCheckout();
+      await buying;
+      store.events.add([receipt(PurchaseStatus.purchased)]);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(controller.verifiedPurchase?.transactionId, transaction);
+      expect(controller.phase, PurchasePhase.ready);
+    },
+  );
+
+  test(
+    'real pending store purchase stays pending after return and restore',
+    () async {
+      final controller = PurchaseController(
+        gateway: gateway,
+        owner: owner,
+        productIds: {fullAccessProductId},
+      );
+      addTearDown(controller.dispose);
+      await controller.load();
+      final buying = controller.buy(fullAccessProductId);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      store.ownedItems = [receipt(PurchaseStatus.pending)];
+      await controller.resumeCheckout();
+      await buying;
+      await controller.restore();
+      expect(controller.phase, PurchasePhase.pending);
+      expect(controller.busy, isFalse);
+      expect(controller.canBuy, isFalse);
+      expect(controller.verifiedPurchase, isNull);
+    },
+  );
+
+  testWidgets('membership spinner stops when Play returns without a callback', (
+    tester,
+  ) async {
+    late MembershipRuntime runtime;
+    await tester.runAsync(() async {
+      await gateway.dispose();
+      gateway = PlayPurchaseGateway(
+        store: store,
+        verifier: verifier,
+        enabled: true,
+        checkoutReturnDelay: Duration.zero,
+      );
+      runtime = MembershipRuntime(gateway: gateway);
+      await runtime.purchases.load();
+    });
+    addTearDown(runtime.dispose);
+    await tester.pumpWidget(
+      MembershipScope(
+        runtime: runtime,
+        child: const MaterialApp(home: MembershipScreen()),
+      ),
+    );
+    late Future<void> buying;
+    await tester.runAsync(() async {
+      buying = runtime.purchases.buy(fullAccessProductId);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    });
+    await tester.pump();
+    expect(runtime.purchases.busy, isTrue);
+    await tester.scrollUntilVisible(
+      find.byType(CircularProgressIndicator),
+      200,
+    );
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.runAsync(() async {
+      runtime.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await buying;
+    });
+    await tester.pump();
+    expect(runtime.purchases.busy, isFalse);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(runtime.hasVerifiedTestPurchase, isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+  }, timeout: const Timeout(Duration(seconds: 20)));
+
   test('forged or incomplete backend response fails closed', () {
     final body = {
       'status': 'verified',

@@ -39,7 +39,10 @@ class SessionBuilder {
       final subject = payload['subject_id'] ?? payload['subject'];
       if (subject is! String || subject.isEmpty) continue;
       final counts = result.putIfAbsent(subject, () => {});
-      for (final mode in LearningMode.values) {
+      for (final mode
+          in db.exam == ContentExam.splLevel1
+              ? splLearningModes
+              : kaymakamLearningModes) {
         if (acceptsLearningMode(task, mode) &&
             (mode != LearningMode.fillBlank || task.blankOptions.length >= 2)) {
           counts[mode] = (counts[mode] ?? 0) + 1;

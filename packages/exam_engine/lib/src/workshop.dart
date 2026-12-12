@@ -44,9 +44,10 @@ const workshopOrder = [
 
 List<LearningMode> workshopMissing(
   List<SessionTask> pool,
-  WorkshopLevel? level,
-) => [
-  for (final mode in workshopOrder.toSet())
+  WorkshopLevel? level, {
+  List<LearningMode> order = workshopOrder,
+}) => [
+  for (final mode in order.toSet())
     if (pool
             .where(
               (t) =>
@@ -58,21 +59,26 @@ List<LearningMode> workshopMissing(
             .map((t) => t.id)
             .toSet()
             .length <
-        workshopOrder.where((m) => m == mode).length)
+        order.where((m) => m == mode).length)
       mode,
 ];
 
 /// Content difficulty is authored, never inferred from question length or score.
 /// Re-visiting one concept in another format is allowed, with a distinct event.
-List<SessionTask> buildWorkshop(List<SessionTask> pool, WorkshopLevel? level) {
-  if (workshopMissing(pool, level).isNotEmpty) {
+List<SessionTask> buildWorkshop(
+  List<SessionTask> pool,
+  WorkshopLevel? level, {
+  List<LearningMode> order = workshopOrder,
+}) {
+  if (order.length != 20) throw ArgumentError("20 etkinlik gerekli");
+  if (workshopMissing(pool, level, order: order).isNotEmpty) {
     throw StateError(
-      'Bu seçimde 6 çoktan seçmeli, 6 doğru/yanlış, 6 boşluk doldurma ve 2 karar pusulası sorusu gerekiyor.',
+      'Bu seçimde 6 çoktan seçmeli, 6 doğru/yanlış, 6 boşluk doldurma ve 2 ${order.last.title} sorusu gerekiyor.',
     );
   }
   final used = <String>{};
   final result = [
-    for (final mode in workshopOrder)
+    for (final mode in order)
       (() {
         final candidates =
             pool
@@ -118,3 +124,32 @@ int workshopPoints(List<LearningEvent> events, WorkshopLevel level) =>
     (events.length * 5 +
         events.where((e) => !isSelfRatedEvent(e) && e.is_correct).length * 5) *
     level.value;
+
+const splWorkshopOrder = [
+  ...[
+    LearningMode.quiz,
+    LearningMode.quiz,
+    LearningMode.quiz,
+    LearningMode.quiz,
+    LearningMode.quiz,
+    LearningMode.quiz,
+  ],
+  ...[
+    LearningMode.trueFalse,
+    LearningMode.trueFalse,
+    LearningMode.trueFalse,
+    LearningMode.trueFalse,
+    LearningMode.trueFalse,
+    LearningMode.trueFalse,
+  ],
+  ...[
+    LearningMode.fillBlank,
+    LearningMode.fillBlank,
+    LearningMode.fillBlank,
+    LearningMode.fillBlank,
+    LearningMode.fillBlank,
+    LearningMode.fillBlank,
+  ],
+  LearningMode.comparison,
+  LearningMode.comparison,
+];

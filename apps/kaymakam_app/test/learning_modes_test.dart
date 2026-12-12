@@ -20,7 +20,8 @@ void main() {
   test(
     'six modes distinguish formats from pools and retain safe recall prompts',
     () {
-      expect(LearningMode.values.length, 6);
+      expect(kaymakamLearningModes.length, 6);
+      expect(kaymakamLearningModes, isNot(contains(LearningMode.comparison)));
       expect(LearningMode.recall.accepts(card), true);
       expect(LearningMode.recall.accepts(quiz), false);
       expect(LearningMode.compass.accepts(quiz), true);

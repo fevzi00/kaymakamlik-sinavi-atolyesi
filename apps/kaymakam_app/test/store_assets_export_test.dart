@@ -12,12 +12,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kaymakam_app/core/bundled_content.dart';
 import 'package:kaymakam_app/features/dashboard/app_shell.dart';
+import 'package:kaymakam_app/features/dashboard/progress_screen.dart';
+import 'package:kaymakam_app/features/mock/mock_catalog_screen.dart';
+import 'package:kaymakam_app/features/mock/mock_exam_screen.dart';
+import 'package:kaymakam_app/features/mock/prepared_mocks.dart';
 import 'package:kaymakam_app/features/membership/membership_runtime.dart';
 import 'package:kaymakam_app/features/membership/purchase_controller.dart';
 import 'package:kaymakam_app/theme/app_theme.dart';
 import 'package:kaymakam_app/theme/theme_controller.dart';
 
 void main() {
+  test('supplied launcher and Play artwork are opaque square PNGs', () {
+    for (final entry in {
+      'branding/app-icon.png': 1254,
+      'branding/app-icon-full-bleed.png': 1254,
+      'branding/play-store-icon.png': 512,
+    }.entries) {
+      final bytes = File(entry.key).readAsBytesSync();
+      expect(bytes.take(8), [137, 80, 78, 71, 13, 10, 26, 10]);
+      final header = ByteData.sublistView(bytes);
+      expect(header.getUint32(16), entry.value);
+      expect(header.getUint32(20), entry.value);
+      expect(bytes[25], 2, reason: 'Opaque RGB PNG; no alpha channel.');
+    }
+  });
+
   setUpAll(() async {
     if (!const bool.fromEnvironment('EXPORT_STORE_ASSETS')) return;
     for (final entry in {
@@ -56,6 +75,9 @@ void main() {
     );
     final boundary = GlobalKey();
     Future<void> capture(String name, {double scale = 3}) async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       final render =
@@ -101,12 +123,30 @@ void main() {
     await capture('01-home-light');
     await tester.tap(find.byTooltip('Koyu temaya geç'));
     await capture('02-home-dark');
+    tester.view.physicalSize = const Size(360, 640);
+    await capture('12-theme-dark');
+    tester.view.physicalSize = const Size(360, 720);
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Canlı temaya geç'));
     await capture('03-home-color');
+    tester.view.physicalSize = const Size(360, 640);
+    await tester.pumpAndSettle();
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Çalışma biçimin')),
+    );
+    await capture('10-learning-modes');
+    tester.view.physicalSize = const Size(360, 720);
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Açık temaya geç'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Konular').last);
     await capture('04-subjects');
+    tester.view.physicalSize = const Size(360, 640);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -360));
+    await capture('11-subject-list');
+    tester.view.physicalSize = const Size(360, 720);
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Anayasa Hukuku'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Anayasa Hukuku'));
@@ -120,20 +160,48 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Anayasa Hukuku'));
     await capture('06-mosaic');
+    Future<void> showScreen(Widget screen) async {
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundary,
+          child: MembershipScope(
+            runtime: membership,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.lightTheme,
+              home: screen,
+            ),
+          ),
+        ),
+      );
+    }
+
+    await showScreen(MockCatalogScreen(db: db));
+    await capture('07-prepared-mocks');
+    await showScreen(
+      MockExamScreen(
+        db: db,
+        blueprint: preparedMockBlueprint(1),
+        preparedExamNumber: 1,
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
+    await capture('08-mock-question');
+    await showScreen(ProgressScreen(db: db));
+    await capture('09-progress');
     await tester.pumpWidget(const SizedBox.shrink());
     membership.dispose();
     appearance.dispose();
-    tester.view.physicalSize = const Size(512, 512);
-    await tester.pumpWidget(
-      RepaintBoundary(
-        key: boundary,
-        child: const Directionality(
-          textDirection: TextDirection.ltr,
-          child: CustomPaint(painter: _MosaicMark()),
-        ),
-      ),
-    );
-    await capture('app-icon', scale: 1);
+    // The supplied icon is built once by update-kaymakam-icons.ps1. Copy it
+    // unchanged instead of accidentally exporting the old mosaic mark again.
+    await tester.runAsync(() async {
+      final dir = Directory('../../.local/store/assets');
+      await dir.create(recursive: true);
+      await File('branding/play-store-icon.png')
+          .copy('${dir.path}/app-icon.png');
+    });
     tester.view.physicalSize = const Size(1024, 500);
     await tester.pumpWidget(
       RepaintBoundary(
@@ -208,62 +276,24 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   }, skip: !const bool.fromEnvironment('EXPORT_STORE_ASSETS'));
 
-  testWidgets('export the existing mosaic mark as iOS app icons', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1024, 1024);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    final boundary = GlobalKey();
-    await tester.pumpWidget(
-      RepaintBoundary(
-        key: boundary,
-        child: const Directionality(
-          textDirection: TextDirection.ltr,
-          child: CustomPaint(painter: _MosaicMark()),
-        ),
-      ),
+  test('export supplied artwork as opaque iOS app icons', () async {
+    // Keep the opt-in export working through the same mechanical RGB encoder
+    // as Android/store assets. Do not re-render the old vector or add PNG alpha.
+    expect(
+      Platform.isWindows,
+      isTrue,
+      reason: 'Run the Windows asset script before an iOS build.',
     );
-    final render =
-        boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-    await tester.runAsync(() async {
-      final full = await render.toImage();
-      final data = await full.toByteData(format: ui.ImageByteFormat.png);
-      full.dispose();
-      final source = data!.buffer.asUint8List();
-      final dir = Directory('ios/Runner/Assets.xcassets/AppIcon.appiconset');
-      final sizes = <String, int>{
-        'Icon-App-20x20@1x.png': 20,
-        'Icon-App-20x20@2x.png': 40,
-        'Icon-App-20x20@3x.png': 60,
-        'Icon-App-29x29@1x.png': 29,
-        'Icon-App-29x29@2x.png': 58,
-        'Icon-App-29x29@3x.png': 87,
-        'Icon-App-40x40@1x.png': 40,
-        'Icon-App-40x40@2x.png': 80,
-        'Icon-App-40x40@3x.png': 120,
-        'Icon-App-60x60@2x.png': 120,
-        'Icon-App-60x60@3x.png': 180,
-        'Icon-App-76x76@1x.png': 76,
-        'Icon-App-76x76@2x.png': 152,
-        'Icon-App-83.5x83.5@2x.png': 167,
-        'Icon-App-1024x1024@1x.png': 1024,
-      };
-      for (final entry in sizes.entries) {
-        final codec = await ui.instantiateImageCodec(
-          source,
-          targetWidth: entry.value,
-          targetHeight: entry.value,
-        );
-        final icon = (await codec.getNextFrame()).image;
-        final png = await icon.toByteData(format: ui.ImageByteFormat.png);
-        await File('${dir.path}/${entry.key}')
-            .writeAsBytes(png!.buffer.asUint8List());
-        icon.dispose();
-        codec.dispose();
-      }
-    });
+    final result = await Process.run('powershell.exe', [
+      '-NoProfile',
+      '-ExecutionPolicy',
+      'Bypass',
+      '-File',
+      '../../scripts/update-kaymakam-icons.ps1',
+      '-Target',
+      'iOS',
+    ]);
+    expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
   }, skip: !const bool.fromEnvironment('EXPORT_IOS_ICON'));
 }
 

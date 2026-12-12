@@ -10,6 +10,7 @@ import 'dashboard_screen.dart';
 import 'progress_screen.dart';
 import '../content/content_packages_screen.dart';
 import '../membership/membership_screen.dart';
+import '../membership/premium_welcome.dart';
 import '../membership/study_access.dart';
 import '../settings/data_screen.dart';
 import '../settings/app_info_screen.dart';
@@ -139,12 +140,7 @@ class AppShellState extends State<AppShell> {
                       ),
                     ),
                     TextButton.icon(
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const MembershipScreen(),
-                        ),
-                      ),
+                      onPressed: () => showPremiumOffer(context),
                       icon: const Icon(
                         Icons.workspace_premium_outlined,
                         size: 16,

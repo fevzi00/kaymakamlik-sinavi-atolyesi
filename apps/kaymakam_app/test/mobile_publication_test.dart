@@ -149,7 +149,7 @@ void main() {
       type: SessionType.mockQuiz,
       userId: 'learner',
     );
-    for (final mode in LearningMode.values) {
+    for (final mode in kaymakamLearningModes) {
       expect(counts['Ekonomi']![mode], 1);
       final tasks = await builder.buildSession(
         type: SessionType.mockQuiz,

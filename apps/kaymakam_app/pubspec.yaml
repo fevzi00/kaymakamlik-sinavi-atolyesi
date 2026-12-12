@@ -1,13 +1,16 @@
 name: kaymakam_app
+resolution: workspace
 description: "Kaymakamlık sınavı için çevrimdışı öğrenme ve bölüm denemeleri."
 publish_to: 'none'
-version: 0.1.9+10
+version: 0.1.12+13
 
 
 environment:
   sdk: ^3.13.5
 
 dependencies:
+  study_ui:
+    path: ../../packages/study_ui
   url_launcher: ^6.3.3
   crypto: ^3.0.7
   in_app_purchase: ^3.3.1
@@ -44,4 +47,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/content/approved-kaymakam.json
+    - assets/content/prepared-mocks-v1.json
     - assets/legal/privacy-tr.txt

@@ -6,13 +6,9 @@ environment:
   sdk: ^3.13.0
 
 workspace:
-  - packages/core
-  - packages/question_engine
-  - packages/learning_engine
-  - packages/data_layer
   - apps/kaymakam_app
-  - packages/learning_progress
-  - packages/exam_engine
+  - packages/study_ui
 
 dev_dependencies:
   lints: ^6.0.0
+  test: any

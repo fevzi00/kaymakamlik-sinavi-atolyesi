@@ -10,6 +10,7 @@ pubspec_overrides.yaml
 # Node
 node_modules/
 dist/
+dist-spl/
 .pnpm-store/
 .local/
 # Separate Sites source repository; its identity is recorded in docs.

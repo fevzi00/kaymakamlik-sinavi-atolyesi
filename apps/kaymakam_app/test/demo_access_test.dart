@@ -13,6 +13,7 @@ import 'package:kaymakam_app/features/membership/membership_runtime.dart';
 import 'package:kaymakam_app/features/membership/play_purchase_gateway.dart';
 import 'package:kaymakam_app/features/membership/purchase_controller.dart';
 import 'package:kaymakam_app/features/membership/study_access.dart';
+import 'package:kaymakam_app/features/membership/premium_welcome.dart';
 import 'package:kaymakam_app/features/mock/mock_exam_screen.dart';
 import 'package:kaymakam_app/features/session/session_screen.dart';
 import 'package:kaymakam_app/features/subject/subject_list_screen.dart';
@@ -45,6 +46,33 @@ class StoreFixture implements PurchaseGateway {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('lock badge opens the space offer on every deliberate tap', (
+    tester,
+  ) async {
+    final runtime = MembershipRuntime(
+      gateway: const UnavailablePurchaseGateway(),
+      demoLimitsEnabled: true,
+    );
+    addTearDown(runtime.dispose);
+    await tester.pumpWidget(
+      MembershipScope(
+        runtime: runtime,
+        child: const MaterialApp(
+          home: Scaffold(body: Center(child: PremiumBadge())),
+        ),
+      ),
+    );
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byIcon(Icons.lock_outline_rounded));
+      await tester.pumpAndSettle();
+      expect(find.byType(PremiumWelcomeDialog), findsOneWidget);
+      expect(runtime.hasFullStudyAccess, false);
+      await tester.tap(find.byTooltip('Teklifi kapat'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PremiumWelcomeDialog), findsNothing);
+    }
+    expect(tester.takeException(), isNull);
+  });
   test('preview quota has a ten-question floor and never exceeds the pool', () {
     for (final entry in {
       0: 0,
@@ -313,8 +341,9 @@ void main() {
       );
       await tester.tap(find.text('Ekonomi'));
       await tester.pumpAndSettle();
-      expect(find.text('Ekonomi kilidini aç'), findsOneWidget);
+      expect(find.byType(PremiumWelcomeDialog), findsOneWidget);
       expect(find.byType(SessionScreen), findsNothing);
+      await tester.ensureVisible(find.text('Ücretsiz devam et'));
       await tester.tap(find.text('Ücretsiz devam et'));
       await tester.pumpAndSettle();
       store.active = true;

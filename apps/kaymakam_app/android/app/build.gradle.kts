@@ -93,6 +93,11 @@ kotlin {
     }
 }
 
+dependencies {
+    // Keep the offer query on the Billing version used by in_app_purchase_android.
+    implementation("com.android.billingclient:billing:8.0.0")
+}
+
 flutter {
     source = "../.."
 }

@@ -331,22 +331,19 @@ void main() {
       },
     );
   }
-  testWidgets('mock catalog offers runnable section exams', (tester) async {
+  testWidgets('mock catalog offers the numbered prepared exams', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.vibrantTheme,
         home: MockCatalogScreen(db: db),
       ),
     );
-    expect(
-      find.text('Atatürk İlkeleri ve İnkılap Tarihi · 8 soru'),
-      findsOneWidget,
-    );
+    expect(find.text('20 hazır deneme'), findsOneWidget);
     expect(
       tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, '22 soruluk denemeyi başlat'),
-          )
+          .widget<FilledButton>(find.byKey(const ValueKey('start-mock-1')))
           .onPressed,
       isNotNull,
     );

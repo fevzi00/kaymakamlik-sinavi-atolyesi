@@ -220,7 +220,13 @@ class MembershipRuntime extends ChangeNotifier with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(refresh());
+    if (state == AppLifecycleState.resumed) {
+      if (purchases.phase == PurchasePhase.purchasing) {
+        unawaited(purchases.resumeCheckout());
+      } else {
+        unawaited(refresh());
+      }
+    }
   }
 
   @override

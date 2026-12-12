@@ -7,7 +7,7 @@ const freeWorkshopSubjects = {
   'Atatürk İlkeleri ve İnkılap Tarihi',
 };
 const freeWorkshopDescription =
-    'Günlük Mozaik herkese ücretsiz. Anayasa Hukuku ve Atatürk İlkeleri ve İnkılap Tarihi için Mozaik Atölye tüm seviyelerde ücretsiz.';
+    'Günlük Mozaik herkese ücretsiz. Anayasa Hukuku ve Atatürk İlkeleri ve İnkılap Tarihi için Mozaik Atölye tüm seviyelerde ücretsiz. Deneme 1 ve Deneme 2 de ücretsizdir.';
 
 bool isFreeWorkshop(String subject, {bool daily = false}) =>
     daily || freeWorkshopSubjects.contains(subject);

@@ -99,6 +99,14 @@ try {
         finally { $sha.Dispose(); $stream.Dispose() }
         $sourceHash = (Get-FileHash -LiteralPath 'assets/content/approved-kaymakam.json' -Algorithm SHA256).Hash
         if ($packedHash -ne $sourceHash) { throw 'AAB icerigi onayli kaynakla uyusmuyor.' }
+        $preparedEntry = $zip.GetEntry('base/assets/flutter_assets/assets/content/prepared-mocks-v1.json')
+        if ($null -eq $preparedEntry) { throw 'Hazir deneme kimlikleri AAB icinde yok.' }
+        $preparedStream = $preparedEntry.Open()
+        $preparedSha = [Security.Cryptography.SHA256]::Create()
+        try { $preparedPackedHash = [BitConverter]::ToString($preparedSha.ComputeHash($preparedStream)).Replace('-','') }
+        finally { $preparedSha.Dispose(); $preparedStream.Dispose() }
+        $preparedSourceHash = (Get-FileHash -LiteralPath 'assets/content/prepared-mocks-v1.json' -Algorithm SHA256).Hash
+        if ($preparedPackedHash -ne $preparedSourceHash) { throw 'AAB hazir deneme kimlikleri kaynakla uyusmuyor.' }
     } finally { $zip.Dispose() }
     $jdk = 'C:\Program Files\Android\Android Studio\jbr\bin'
     $signatureResult = & (Join-Path $jdk 'jarsigner.exe') -verify $bundle

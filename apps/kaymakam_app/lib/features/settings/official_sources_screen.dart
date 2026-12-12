@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:learning_engine/learning_engine.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import 'package:study_ui/study_ui.dart' show sourceLinks, SourceLink;
+
+export 'package:study_ui/study_ui.dart' show sourceLinks;
 
 const governmentDisclaimer =
     'Kaymakamlık Sınavı Atölyesi, Serena Ed-Tech tarafından geliştirilen bağımsız bir eğitim uygulamasıdır. ÖSYM, İçişleri Bakanlığı veya başka bir kamu kurumunu temsil etmez; bu kurumlarla bağlantılı değildir. Resmî başvuru veya kamu hizmeti sunmaz.';
@@ -62,30 +64,6 @@ const officialSources = <({String title, String scope, String url})>[
   ),
 ];
 
-/// Only public educational/institutional HTTPS links from item metadata.
-/// Never launch local PDF paths, custom schemes or credential-bearing URLs.
-List<Uri> sourceLinks(String? location) =>
-    RegExp(r'https://[^\s<>"“”]+')
-        .allMatches(location ?? '')
-        .map((match) => Uri.tryParse(match.group(0)!))
-        .whereType<Uri>()
-        .where(
-          (uri) =>
-              uri.scheme == 'https' &&
-              uri.userInfo.isEmpty &&
-              (!uri.hasPort || uri.port == 443) &&
-              [
-                'gov.tr',
-                'bel.tr',
-                'coe.int',
-                'openstax.org',
-                'archives.gov',
-                'parliament.uk',
-              ].any((host) => uri.host == host || uri.host.endsWith('.$host')),
-        )
-        .toSet()
-        .toList();
-
 class OfficialSourcesButton extends StatelessWidget {
   final SessionTask? task;
   const OfficialSourcesButton({super.key, this.task});
@@ -134,7 +112,7 @@ class OfficialSourcesScreen extends StatelessWidget {
             if (entry.sourceReference?.isNotEmpty == true)
               SelectableText(entry.sourceReference!),
             for (final uri in links)
-              _SourceLink(title: 'Sorunun dayanak bağlantısı', uri: uri),
+              SourceLink(title: 'Sorunun dayanak bağlantısı', uri: uri),
             if (links.isEmpty)
               const Text(
                 'Bu kayıtta doğrudan açılabilir bir kaynak bağlantısı bulunmuyor. Aşağıdaki rehber, soruya özel doğrulama yapıldığı anlamına gelmez.',
@@ -147,7 +125,7 @@ class OfficialSourcesScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           for (final source in officialSources) ...[
-            _SourceLink(
+            SourceLink(
               title: source.title,
               detail: source.scope,
               uri: Uri.parse(source.url),
@@ -158,67 +136,4 @@ class OfficialSourcesScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SourceLink extends StatelessWidget {
-  final String title;
-  final String? detail;
-  final Uri uri;
-  const _SourceLink({required this.title, required this.uri, this.detail});
-
-  Future<void> open(BuildContext context) async {
-    try {
-      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
-    } catch (_) {
-      // Keep the readable URL and copy action available when no browser opens.
-    }
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Tarayıcı açılamadı. Bağlantıyı kopyalayıp tarayıcında açabilirsin.',
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.titleSmall),
-        if (detail != null) Text(detail!),
-        const SizedBox(height: 6),
-        SelectableText(
-          uri.toString(),
-          style: TextStyle(color: Theme.of(context).colorScheme.primary),
-        ),
-        Wrap(
-          spacing: 8,
-          children: [
-            TextButton.icon(
-              onPressed: () => open(context),
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: const Text('Kaynağı aç'),
-            ),
-            TextButton.icon(
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: uri.toString()));
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Kaynak bağlantısı kopyalandı.'),
-                  ),
-                );
-              },
-              icon: const Icon(Icons.copy_outlined, size: 18),
-              label: const Text('Kopyala'),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
 }

@@ -20,6 +20,7 @@ import 'package:kaymakam_app/core/bundled_content.dart';
 import 'package:kaymakam_app/features/membership/membership_runtime.dart';
 import 'package:kaymakam_app/features/membership/purchase_controller.dart';
 import 'package:kaymakam_app/features/membership/membership_screen.dart';
+import 'package:kaymakam_app/features/membership/premium_welcome.dart';
 import 'package:kaymakam_app/features/membership/play_purchase_gateway.dart';
 
 // UI fixture only: no store connection, transaction or content generation.
@@ -96,10 +97,12 @@ void main() {
   setUpAll(() async {
     // Local preview fonts only; no system font is copied into the app bundle.
     if (Platform.isWindows) {
+      final flutterRoot = Platform.environment['FLUTTER_ROOT'] ?? 'C:/dev/flutter';
+      final materialFonts = '$flutterRoot/bin/cache/artifacts/material_fonts';
       for (final entry in {
-        'Roboto': 'C:/dev/flutter/bin/cache/artifacts/material_fonts/roboto-regular.ttf',
+        'Roboto': '$materialFonts/roboto-regular.ttf',
         'serif': 'C:/Windows/Fonts/georgia.ttf',
-        'MaterialIcons': 'C:/dev/flutter/bin/cache/artifacts/material_fonts/materialicons-regular.otf',
+        'MaterialIcons': '$materialFonts/materialicons-regular.otf',
       }.entries) {
         if (await File(entry.value).exists()) {
           final loader = FontLoader(entry.key)
@@ -288,7 +291,11 @@ void main() {
         await tester.tap(find.text('Devam et'));
         await tester.pumpAndSettle();
         await capture('result-dark');
-        await tester.ensureVisible(find.text('Çalışmaya devam et'));
+          await tester.scrollUntilVisible(
+            find.text('Çalışmaya devam et'),
+            180,
+            scrollable: find.byType(Scrollable).first,
+          );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Çalışmaya devam et'));
         await tester.pumpAndSettle();
@@ -362,6 +369,80 @@ void main() {
   });
 
   testWidgets(
+    'welcome offer fits all themes and large text; exports previews',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final boundary = GlobalKey();
+      for (final scale in [1.0, 1.5, 2.0]) {
+        tester.view.physicalSize = scale == 1
+            ? const Size(390, 844)
+            : const Size(320, 640);
+        for (final entry in {
+          'light': AppTheme.lightTheme,
+          'dark': AppTheme.darkTheme,
+          'vibrant': AppTheme.vibrantTheme,
+        }.entries) {
+          await tester.pumpWidget(
+            RepaintBoundary(
+              key: boundary,
+              child: MaterialApp(
+                key: ValueKey('welcome-${entry.key}-$scale'),
+                debugShowCheckedModeBanner: false,
+                theme: entry.value,
+                builder: (context, child) => MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: TextScaler.linear(scale)),
+                  child: child!,
+                ),
+                home: Builder(
+                  builder: (context) => Scaffold(
+                    body: Center(
+                      child: FilledButton(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (_) => const PremiumWelcomeDialog(
+                            storePrice: '499,00 TL',
+                          ),
+                        ),
+                        child: const Text('Open'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.text('Open'));
+          await tester.pumpAndSettle();
+          final render =
+              boundary.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary;
+          await tester.runAsync(() async {
+            final image = await render.toImage(pixelRatio: 2);
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            final directory = Directory('build/design-review');
+            await directory.create(recursive: true);
+            await File(
+              '${directory.path}/premium-welcome-${entry.key}-$scale.png',
+            ).writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+          await tester.scrollUntilVisible(find.text('Ücretsiz devam et'), 180);
+          await tester.tap(find.text('Ücretsiz devam et'));
+          await tester.pumpAndSettle();
+          expect(find.byType(PremiumWelcomeDialog), findsNothing);
+          expect(tester.takeException(), isNull);
+        }
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
     'purchase page fits three themes and enlarged text with safe checkout',
     (tester) async {
       tester.view.devicePixelRatio = 1;
@@ -419,12 +500,12 @@ void main() {
           );
           await tester.pumpAndSettle();
           await capture('purchase-${entry.key}-$scale');
+          expect(find.text('₺499,00'), findsOneWidget);
           await tester.scrollUntilVisible(
             find.text('Test satın alımını başlat'),
             160,
           );
           await tester.pumpAndSettle();
-          expect(find.text('₺499,00'), findsOneWidget);
           final button = find.widgetWithText(
             FilledButton,
             'Test satın alımını başlat',
@@ -524,7 +605,7 @@ void main() {
         );
         await tester.tap(find.text('Ekonomi'));
         await tester.pumpAndSettle();
-        expect(find.text('Ekonomi kilidini aç'), findsOneWidget);
+        expect(find.byType(PremiumWelcomeDialog), findsOneWidget);
         expect(tester.takeException(), isNull);
         final render =
             boundary.currentContext!.findRenderObject()!

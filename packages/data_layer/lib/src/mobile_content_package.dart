@@ -4,12 +4,14 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 
 import 'database.dart';
+import 'content_exam.dart';
 
 const mobilePackageFormat = 'mobile-content-package-v1';
 const mobilePackageMaxBytes = 8 * 1024 * 1024;
 const _modeKinds = {
   'quiz': 'single_choice',
   'compass': 'single_choice',
+  'comparison': 'single_choice',
   'trueFalse': 'true_false',
   'fillBlank': 'fill_blank',
   'flashcard': 'flashcard',
@@ -84,11 +86,13 @@ class MobileContentItem {
 
 /// Parsed items contain serialized immutable data, not mutable caller-owned maps.
 class MobileContentPackage {
+  final ContentExam exam;
   final String packageId, createdAt, checksum;
   final int version, premiumCount;
   final List<MobileContentItem> items;
   final Map<String, int> countsByMode;
   const MobileContentPackage._(
+    this.exam,
     this.packageId,
     this.version,
     this.createdAt,
@@ -98,7 +102,10 @@ class MobileContentPackage {
     this.premiumCount,
   );
 
-  factory MobileContentPackage.parse(String raw) {
+  factory MobileContentPackage.parse(
+    String raw, {
+    ContentExam expectedExam = ContentExam.kaymakam,
+  }) {
     if (utf8.encode(raw).length > mobilePackageMaxBytes) {
       throw const FormatException('Paket en fazla 8 MB olabilir.');
     }
@@ -114,14 +121,17 @@ class MobileContentPackage {
       'checksum',
     ]);
     if (data['format'] != mobilePackageFormat ||
-        data['exam'] != 'kaymakam' ||
+        data['exam'] != expectedExam.id ||
         data['mode'] != 'snapshot') {
-      throw const FormatException(
-        'Kaymakamlık mobil yayın paketi gerekli; yedek veya inceleme JSON’u yüklenemez.',
+      throw FormatException(
+        '${expectedExam.label} mobil yayın paketi gerekli; yedek veya inceleme JSON’u yüklenemez.',
       );
     }
     final id = _text(data['package_id'], 'Paket kimliği', 90);
-    if (!RegExp(r'^kaymakam-[a-z0-9-]{1,80}$').hasMatch(id)) {
+    if (!RegExp(
+      '^${RegExp.escape(expectedExam.id)}-'
+      r'[a-z0-9-]{1,80}$',
+    ).hasMatch(id)) {
       throw const FormatException('Paket kimliği geçersiz.');
     }
     final version = data['version'];
@@ -158,6 +168,10 @@ class MobileContentPackage {
       final kind = _text(item['kind'], 'İçerik türü', 30);
       final payload = _map(item['payload'], 'Soru içeriği');
       final mode = _text(payload['production_mode'], 'Öğrenme modu', 20);
+      if ((expectedExam == ContentExam.splLevel1 && mode == 'compass') ||
+          (expectedExam == ContentExam.kaymakam && mode == 'comparison')) {
+        throw const FormatException('Öğrenme modu bu sınavda kullanılamaz.');
+      }
       if (_modeKinds[mode] != kind) {
         throw const FormatException('Soru türü öğrenme moduyla uyuşmuyor.');
       }
@@ -214,8 +228,13 @@ class MobileContentPackage {
         case 'single_choice':
           prompt = _text(payload['stem'], 'Soru');
           final rawOptions = payload['options'];
-          if (rawOptions is! List || rawOptions.length != 5) {
-            throw const FormatException('Beş seçenek gerekli.');
+          if (rawOptions is! List ||
+              rawOptions.length != (mode == 'comparison' ? 2 : 5)) {
+            throw FormatException(
+              mode == 'comparison'
+                  ? 'İki Yargı için iki seçenek gerekli.'
+                  : 'Beş seçenek gerekli.',
+            );
           }
           final texts = <String>[], keys = <String>[];
           for (final rawOption in rawOptions) {
@@ -224,12 +243,13 @@ class MobileContentPackage {
             keys.add(_text(option['key'], 'Seçenek anahtarı', 1));
             texts.add(_text(option['text'], 'Seçenek'));
           }
-          if (keys.toSet().length != 5 ||
+          if (keys.toSet().length != (mode == 'comparison' ? 2 : 5) ||
               keys.any((k) => !['A', 'B', 'C', 'D', 'E'].contains(k)) ||
-              texts.map(_optionKey).toSet().length != 5 ||
+              texts.map(_optionKey).toSet().length !=
+                  (mode == 'comparison' ? 2 : 5) ||
               !keys.contains(payload['correct'])) {
             throw const FormatException(
-              'Tek doğru anahtar ve beş farklı seçenek gerekli.',
+              'Tek doğru anahtar ve modun gerektirdiği farklı seçenekler gerekli.',
             );
           }
         case 'true_false':
@@ -272,6 +292,7 @@ class MobileContentPackage {
       items.add(MobileContentItem._(itemId, kind, jsonEncode(payload)));
     }
     return MobileContentPackage._(
+      expectedExam,
       id,
       version,
       created,
@@ -332,6 +353,11 @@ class MobileContentPackageStore {
       db.transaction(() => _changes(pack));
 
   Future<ContentPackageChanges> _changes(MobileContentPackage pack) async {
+    if (pack.exam != db.exam) {
+      throw const FormatException(
+        'İçerik paketi bu uygulamanın sınavına ait değil.',
+      );
+    }
     final row = await db
         .customSelect(
           'SELECT version, checksum FROM local_content_packages WHERE package_id = ?',
